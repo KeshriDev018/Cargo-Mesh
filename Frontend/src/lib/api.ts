@@ -3,9 +3,10 @@ import store from "@/redux/store";
 import { setAccessToken, logout } from "@/redux/authSlice";
 
 const api = axios.create({
-  baseURL: "/api/v1",
-  withCredentials: true, // IMPORTANT: send refresh cookie
+  baseURL: import.meta.env.VITE_API_BASE_URL,
+  withCredentials: true,
 });
+
 
 // ⭐ Send access token in headers automatically
 api.interceptors.request.use((config) => {

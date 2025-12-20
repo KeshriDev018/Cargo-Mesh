@@ -119,11 +119,15 @@ export default function CO2Report() {
               <Leaf className="h-8 w-8 text-green-600" />
               CO₂ , Fuel and Environment Impact Report of Your Trip
               <Button
-              className="ml-9"
+                className="ml-9"
                 variant="outline"
                 onClick={() =>
-                  window.open(`http://localhost:8000/api/v1/bookings/${id}/co2-report/pdf`, "_blank")
-
+                  window.open(
+                    `${
+                      import.meta.env.VITE_API_BASE_URL
+                    }/bookings/${id}/co2-report/pdf`,
+                    "_blank"
+                  )
                 }
               >
                 Download PDF

@@ -127,6 +127,12 @@ export const rejectBooking = async (req, res) => {
     booking.status = "rejected";
     booking.tracking.push({ status: "rejected" });
 
+    await Shipment.findByIdAndUpdate(booking.shipmentId, {
+      status: "pending",
+    });
+
+
+
     await booking.save();
 
     const warehouse = await User.findById(booking.warehouseId);

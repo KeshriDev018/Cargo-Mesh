@@ -26,8 +26,6 @@ import {
 } from "recharts";
 import { log } from "console";
 
-
-
 const monthlyData = [
   { month: "Jan", trips: 28, revenue: 125000, utilization: 78 },
   { month: "Feb", trips: 32, revenue: 145000, utilization: 82 },
@@ -56,7 +54,6 @@ export default function DealerAnalytics() {
   const [loading, setLoading] = useState(true);
 
   const user = useSelector((store: any) => store.auth.user);
-  
 
   useEffect(() => {
     const fetchAnalytics = async () => {
@@ -90,7 +87,7 @@ export default function DealerAnalytics() {
     <DashboardLayout userRole="dealer">
       <div className="space-y-8">
         <motion.div
-        className="flex flex-row justify-between"
+          className="flex flex-row justify-between"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
         >
@@ -107,7 +104,9 @@ export default function DealerAnalytics() {
               variant="outline"
               onClick={() =>
                 window.open(
-                  `http://localhost:8000/api/v1/analytics/dealer/${user.id}/pdf`,
+                  `${import.meta.env.VITE_API_BASE_URL}/analytics/dealer/${
+                    user.id
+                  }/pdf`,
                   "_blank"
                 )
               }

@@ -9,8 +9,10 @@ import { TruckAnimation } from "@/components/animations/TruckAnimation";
 import axios from "axios";
 import { toast } from "sonner";
 import { useDispatch } from "react-redux";
+import api from "../../lib/api.ts"
 
 import { setUser, setAccessToken } from "@/redux/authSlice";
+
 
 export default function Login() {
   const navigate = useNavigate();
@@ -22,13 +24,14 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
 
     try {
-      const res = await axios.post(
-        "/api/v1/auth/login",
-        { email, password },
-        { withCredentials: true }
-      );
+      const res = await api.post("/auth/login", {
+        email,
+        password,
+      });
+
 
       const user = res.data.user;
       const token = res.data.accessToken;

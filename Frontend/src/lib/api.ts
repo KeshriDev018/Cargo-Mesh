@@ -2,10 +2,14 @@ import axios from "axios";
 import store from "@/redux/store";
 import { setAccessToken, logout } from "@/redux/authSlice";
 
+
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   withCredentials: true,
 });
+
+
+
 
 
 // ⭐ Send access token in headers automatically

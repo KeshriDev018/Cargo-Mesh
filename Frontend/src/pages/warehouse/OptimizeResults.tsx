@@ -24,6 +24,46 @@ export default function OptimizeResults() {
   const[distanceKm,setDistancKm]=useState(0);
 
   const dispatch = useDispatch();
+
+
+  const getCostEfficiencyLabel = (score: number) => {
+    if (score >= 90) return "Best Value";
+    if (score >= 70) return "Cost Smart";
+    if (score >= 50) return "Balanced";
+    if (score >= 30) return "High Cost";
+    return "Inefficient";
+  };
+   
+
+   const getEnvironmentalImpactLabel = (score: number) => {
+    if (score >= 90) return "Eco Optimal";
+    if (score >= 70) return "Low Impact";
+    if (score >= 50) return "Moderate Impact";
+    if (score >= 30) return "High Impact";
+    return "Carbon Heavy";
+  };
+
+   const getMetricColor = (label: string) => {
+  if (
+    label === "Best Value" ||
+    label === "Cost Smart" ||
+    label === "Eco Optimal" ||
+    label === "Low Impact"
+  ) {
+    return "success";
+  }
+
+  if (label === "Balanced" || label === "Moderate Impact") {
+    return "accent";
+  }
+
+  return "primary";
+};
+
+
+
+
+
   
 
   const trucks = optimizedTrucks;
@@ -43,6 +83,11 @@ export default function OptimizeResults() {
         const mapped = (res.data.trucks || []).map((item: any, idx: number) => {
           const truck = item.truck || item;
           const scores = item.scores || {};
+
+          
+
+            
+
          
           return {
             id: truck._id,
@@ -57,6 +102,7 @@ export default function OptimizeResults() {
             utilization: Math.round(scores.utilScore || 0),
             fuelType: truck.fuelType,
             co2Saved: Math.round(item.co2Saved || 0),
+            co2Score: Math.round(scores.co2Score|| 0),
             costSaved: Math.round(item.costSaved || 0),
             price: Math.round(item.price || 0),
             costScore: Math.round(scores.costScore || 0),
@@ -84,6 +130,9 @@ export default function OptimizeResults() {
       return null;
     }
   })();
+
+
+  
   const handleBook = async (truckId: string) => {
     if (!shipmentId) {
       toast({
@@ -173,7 +222,7 @@ export default function OptimizeResults() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="grid sm:grid-cols-4 gap-4"
+              className="grid sm:grid-cols-3 gap-4"
             >
               <div className="bg-card rounded-xl p-4 shadow-card border text-center">
                 <p className="text-sm text-muted-foreground">Trucks Found</p>
@@ -187,14 +236,6 @@ export default function OptimizeResults() {
                 </p>
                 <p className="text-2xl font-bold font-display text-success">
                   {recommendedTruck ? `${recommendedTruck.score}%` : "—"}
-                </p>
-              </div>
-              <div className="bg-card rounded-xl p-4 shadow-card border text-center">
-                <p className="text-sm text-muted-foreground">
-                  Est. CO₂ Saved (Recommended)
-                </p>
-                <p className="text-2xl font-bold font-display text-accent">
-                  {recommendedTruck ? `${recommendedTruck.co2Saved} kg` : "—"}
                 </p>
               </div>
               <div className="bg-card rounded-xl p-4 shadow-card border text-center">
@@ -293,22 +334,27 @@ export default function OptimizeResults() {
                         color="primary"
                       />
                       <MetricBadge
-                        icon={IndianRupee}
-                        label="Cost Efficieny"
-                        value={`${truck.costScore}%`}
-                        color="primary"
-                      />
-                      <MetricBadge
                         icon={Truck}
                         label="Utilization"
                         value={`${truck.utilization}%`}
                         color="accent"
                       />
                       <MetricBadge
+                        icon={IndianRupee}
+                        label="Cost Efficiency"
+                        value={getCostEfficiencyLabel(truck.costScore)}
+                        color={getMetricColor(
+                          getCostEfficiencyLabel(truck.costScore)
+                        )}
+                      />
+
+                      <MetricBadge
                         icon={Leaf}
-                        label="Est. CO₂ Saved"
-                        value={`${truck.co2Saved}kg`}
-                        color="success"
+                        label="Environmental Impact"
+                        value={getEnvironmentalImpactLabel(truck.co2Score)}
+                        color={getMetricColor(
+                          getEnvironmentalImpactLabel(truck.co2Score)
+                        )}
                       />
                     </div>
 

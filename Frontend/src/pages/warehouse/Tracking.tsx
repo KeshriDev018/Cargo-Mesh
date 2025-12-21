@@ -486,7 +486,7 @@ export default function Tracking() {
             </h2>
 
             <div className="space-y-4">
-              <InfoRow label="Shipment ID" value={shipmentInfo.id} />
+              <InfoRow label="Booking Id" value={shipmentInfo.id} />
               <InfoRow label="Origin" value={shipmentInfo.origin} />
               <InfoRow label="Destination" value={shipmentInfo.destination} />
               <InfoRow label="Truck" value={shipmentInfo.truck} />

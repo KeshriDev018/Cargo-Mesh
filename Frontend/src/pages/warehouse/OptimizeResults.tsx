@@ -1,5 +1,16 @@
 import { motion } from "framer-motion";
-import { Truck, Leaf, BarChart3, Star, Check, Loader2 , IndianRupee,Zap,Flame,Droplet } from "lucide-react";
+import {
+  Truck,
+  Leaf,
+  BarChart3,
+  Star,
+  Check,
+  Loader2,
+  IndianRupee,
+  Zap,
+  Flame,
+  Droplet,
+} from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
@@ -21,50 +32,44 @@ export default function OptimizeResults() {
   const [message, setMessage] = useState("");
   const [count, setCount] = useState<number | null>(null);
   const [bookingLoadingId, setBookingLoadingId] = useState<string | null>(null);
-  const[distanceKm,setDistancKm]=useState(0);
+  const [distanceKm, setDistancKm] = useState(0);
 
   const dispatch = useDispatch();
-
 
   const getCostEfficiencyLabel = (score: number) => {
     if (score >= 90) return "Best Value";
     if (score >= 70) return "Cost Smart";
-    if (score >= 50) return "Balanced";
-    if (score >= 30) return "High Cost";
-    return "Inefficient";
+    if (score >= 50) return "Balanced Choice";
+    if (score >= 30) return "Premium Cost";
+    return "Cost Potential";
   };
-   
 
-   const getEnvironmentalImpactLabel = (score: number) => {
+
+  const getEnvironmentalImpactLabel = (score: number) => {
     if (score >= 90) return "Eco Optimal";
     if (score >= 70) return "Low Impact";
-    if (score >= 50) return "Moderate Impact";
-    if (score >= 30) return "High Impact";
-    return "Carbon Heavy";
+    if (score >= 50) return "Eco Balanced";
+    if (score >= 30) return "Eco Improving";
+    return "Eco Potential";
   };
 
-   const getMetricColor = (label: string) => {
-  if (
-    label === "Best Value" ||
-    label === "Cost Smart" ||
-    label === "Eco Optimal" ||
-    label === "Low Impact"
-  ) {
-    return "success";
-  }
 
-  if (label === "Balanced" || label === "Moderate Impact") {
-    return "accent";
-  }
+  const getMetricColor = (label: string) => {
+    if (
+      label === "Best Value" ||
+      label === "Cost Smart" ||
+      label === "Eco Optimal" ||
+      label === "Low Impact"
+    ) {
+      return "success";
+    }
 
-  return "primary";
-};
+    if (label === "Balanced" || label === "Moderate Impact") {
+      return "accent";
+    }
 
-
-
-
-
-  
+    return "primary";
+  };
 
   const trucks = optimizedTrucks;
 
@@ -79,16 +84,11 @@ export default function OptimizeResults() {
         const res = await api.get(`/optimize/${shipmentId}`);
         setMessage(res.data.message || "");
         setCount(res.data.count ?? null);
-         setDistancKm(Math.round(res.data.distanceKm));
+        setDistancKm(Math.round(res.data.distanceKm));
         const mapped = (res.data.trucks || []).map((item: any, idx: number) => {
           const truck = item.truck || item;
           const scores = item.scores || {};
 
-          
-
-            
-
-         
           return {
             id: truck._id,
             name: truck.truckName || truck.name || "",
@@ -102,7 +102,7 @@ export default function OptimizeResults() {
             utilization: Math.round(scores.utilScore || 0),
             fuelType: truck.fuelType,
             co2Saved: Math.round(item.co2Saved || 0),
-            co2Score: Math.round(scores.co2Score|| 0),
+            co2Score: Math.round(scores.co2Score || 0),
             costSaved: Math.round(item.costSaved || 0),
             price: Math.round(item.price || 0),
             costScore: Math.round(scores.costScore || 0),
@@ -121,8 +121,8 @@ export default function OptimizeResults() {
 
     if (shipmentId) fetchOptimized();
   }, [shipmentId]);
-  
-  const navigate =useNavigate();
+
+  const navigate = useNavigate();
   const selected = (() => {
     try {
       return JSON.parse(localStorage.getItem("selectedShipment") || "null");
@@ -131,41 +131,40 @@ export default function OptimizeResults() {
     }
   })();
 
+ const handleBook = async (truckId: string) => {
+   if (!shipmentId) {
+     toast({
+       title: "Missing shipment",
+       description: "Shipment id is not available.",
+     });
+     return;
+   }
 
-  
-  const handleBook = async (truckId: string) => {
-    if (!shipmentId) {
-      toast({
-        title: "Missing shipment",
-        description: "Shipment id is not available.",
-      });
-      return;
-    }
+   try {
+     setBookingLoadingId(truckId);
+     const res = await api.post(`/bookings/create`, { shipmentId, truckId });
+     toast({
+       title: res.data.message || "Booking Request Sent!",
+       description: "The dealer will confirm your booking shortly.",
+     });
 
-    try {
-      setBookingLoadingId(truckId);
-      const res = await api.post(`/bookings/create`, { shipmentId, truckId });
-      toast({
-        title: res.data.message || "Booking Request Sent!",
-        description: "The dealer will confirm your booking shortly.",
-      });
-      
-      setBookingLoadingId(null);
-      navigate("/warehouse/shipments")
-      // refresh bookings list in warehouse store
-      try {
-        (dispatch as AppDispatch)(fetchBookingsWarehouse());
-      } catch {}
-      // optionally navigate to warehouse bookings or refresh data
-    } catch (err: any) {
-      console.error(err);
-      toast({
-        title: "Booking failed",
-        description: err.response?.data?.message || "Failed to create booking",
-      });
-      setBookingLoadingId(null);
-    }
-  };
+     setBookingLoadingId(null);
+     navigate("/warehouse/shipments");
+     // refresh bookings list in warehouse store
+     try {
+       (dispatch as AppDispatch)(fetchBookingsWarehouse());
+     } catch {}
+     // optionally navigate to warehouse bookings or refresh data
+   } catch (err: any) {
+     console.error(err);
+     toast({
+       title: "Booking failed",
+       description: err.response?.data?.message || "Failed to create booking",
+     });
+     setBookingLoadingId(null);
+   }
+ };
+
 
   return (
     <DashboardLayout userRole="warehouse">

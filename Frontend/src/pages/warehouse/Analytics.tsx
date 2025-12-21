@@ -90,7 +90,7 @@ export default function WarehouseAnalytics() {
               variant="outline"
               onClick={() =>
                 window.open(
-                  `${import.meta.env.VITE_API_BASE_URL}/analytics/warehouse/${
+                  `${import.meta.env.VITE_API_BASE_URI}/analytics/warehouse/${
                     user.id
                   }/pdf`,
                   "_blank"

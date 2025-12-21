@@ -31,7 +31,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function BookingRequests() {
   const [bookings, setBookings] = useState([]);
-  const [loadingId, setLoadingId] = useState<string | null>(null);
+  const [loading, setLoading] = useState<{
+    id: string | null;
+    action: "approve" | "reject" | null;
+  }>({
+    id: null,
+    action: null,
+  });
+
   const [assigningId, setAssigningId] = useState<string | null>(null);
   const [pageLoading, setPageLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<
@@ -66,7 +73,8 @@ export default function BookingRequests() {
   /* ---------------------------- APPROVE ---------------------------- */
   const handleApprove = async (id: string) => {
     try {
-      setLoadingId(id);
+      setLoading({ id, action: "approve" });
+
       await api.put(`/bookings/approve/${id}`);
 
       setBookings((prev) =>
@@ -81,9 +89,10 @@ export default function BookingRequests() {
         variant: "destructive",
       });
     } finally {
-      setLoadingId(null);
+      setLoading({ id: null, action: null });
     }
   };
+
 
   const handleView = (id: string) => {
     const booking = bookings?.find((b) => b._id === id);
@@ -116,23 +125,25 @@ export default function BookingRequests() {
   };
 
   /* ---------------------------- REJECT ---------------------------- */
-  const handleReject = async (id: string) => {
-    try {
-      setLoadingId(id);
-      await api.put(`/bookings/reject/${id}`);
+ const handleReject = async (id: string) => {
+   try {
+     setLoading({ id, action: "reject" });
 
-      setBookings((prev) => prev.filter((b) => b._id !== id));
+     await api.put(`/bookings/reject/${id}`);
 
-      toast({ title: "Booking rejected" });
-    } catch (err: any) {
-      toast({
-        title: "Reject failed",
-        variant: "destructive",
-      });
-    } finally {
-      setLoadingId(null);
-    }
-  };
+     setBookings((prev) => prev.filter((b) => b._id !== id));
+
+     toast({ title: "Booking rejected" });
+   } catch (err: any) {
+     toast({
+       title: "Reject failed",
+       variant: "destructive",
+     });
+   } finally {
+     setLoading({ id: null, action: null });
+   }
+ };
+
 
   /* ---------------------------- ASSIGN TRUCK ---------------------------- */
   const handleAssignTruck = async (booking) => {
@@ -169,9 +180,14 @@ export default function BookingRequests() {
   };
 
   const pending = bookings.filter((b) => b.status === "requested");
-  const active = bookings.filter((b) => b.status === "approved");
+  const active = bookings.filter(
+    (b) =>
+      b.status === "approved" ||
+      b.status === "assigned" ||
+      b.status === "in_transit"
+  );
   const completed = bookings.filter(
-    (b) => b.status === "delivered" || b.status === "completed"
+    (b) => b.status === "delivered"
   );
 
   /* ---------------------------- UI ---------------------------- */
@@ -183,7 +199,7 @@ export default function BookingRequests() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
         >
-          <h1 className="text-3xl font-bold font-display">Booking Requests({bookings.length})</h1>
+          <h1 className="text-3xl font-bold font-display">Booking Requests</h1>
           <p className="text-muted-foreground mt-1">
             Manage your booking requests
           </p>
@@ -259,7 +275,7 @@ export default function BookingRequests() {
                               Total Volume
                             </p>
                             <p className="font-medium">
-                              {b.shipmentId.totalVolume ?? "—"} m³
+                              {b.shipmentId.totalVolume.toFixed(2) ?? "—"} m³
                             </p>
                           </div>
                           <div>
@@ -296,10 +312,11 @@ export default function BookingRequests() {
                           </DropdownMenu>
                           <Button
                             variant="success"
-                            disabled={loadingId === b._id}
+                            disabled={loading.id === b._id}
                             onClick={() => handleApprove(b._id)}
                           >
-                            {loadingId === b._id ? (
+                            {loading.id === b._id &&
+                            loading.action === "approve" ? (
                               <Loader2 className="h-4 w-4 animate-spin" />
                             ) : (
                               <>
@@ -310,10 +327,17 @@ export default function BookingRequests() {
 
                           <Button
                             variant="destructive"
-                            disabled={loadingId === b._id}
+                            disabled={loading.id === b._id}
                             onClick={() => handleReject(b._id)}
                           >
-                            <X className="h-4 w-4 mr-1" /> Reject
+                            {loading.id === b._id &&
+                            loading.action === "reject" ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <>
+                                <X className="h-4 w-4 mr-1" /> Reject
+                              </>
+                            )}
                           </Button>
                         </div>
                       </div>
@@ -372,7 +396,7 @@ export default function BookingRequests() {
                             Total Volume
                           </p>
                           <p className="font-medium">
-                            {b.shipmentId.totalVolume ?? "—"} m³
+                            {b.shipmentId.totalVolume.toFixed(2) ?? "—"} m³
                           </p>
                         </div>
                         <div>
@@ -410,7 +434,7 @@ export default function BookingRequests() {
                           type="button"
                           variant="success"
                           disabled={
-                            assigningId === b._id || b.status === "assigned"
+                            assigningId === b._id || b.status !== "approved"
                           }
                           onClick={() => handleAssignTruck(b)}
                         >
@@ -418,6 +442,10 @@ export default function BookingRequests() {
                             <Loader2 className="h-4 w-4 animate-spin" />
                           ) : b.status === "assigned" ? (
                             "Assigned"
+                          ) : b.status === "in_transit" ? (
+                            "In Transit"
+                          ) : b.status === "delivered" ? (
+                            "Completed"
                           ) : (
                             "Assign Truck"
                           )}
@@ -478,7 +506,7 @@ export default function BookingRequests() {
                             Total Volume
                           </p>
                           <p className="font-medium">
-                            {b.shipmentId.totalVolume ?? "—"} m³
+                            {b.shipmentId.totalVolume.toFixed(2) ?? "—"} m³
                           </p>
                         </div>
                         <div>

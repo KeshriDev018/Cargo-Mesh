@@ -42,7 +42,7 @@ const columns = [
           <Link to={`/warehouse/co2-report/${row.id}`}>
             <Button variant="ghost" size="sm">
               <FileText className="h-4 w-4 mr-1" />
-              CO₂ Report
+              Trip Report
             </Button>
           </Link>
         )}

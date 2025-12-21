@@ -6,6 +6,6 @@ export const EMISSION_FACTORS = {
   electric: 0.7,    // tailpipe emission
 };
 
-export const BASELINE_MILEAGE = 5; // km/l (old inefficient diesel truck)
+export const BASELINE_MILEAGE = 4; // km/l (old inefficient diesel truck)
 
 

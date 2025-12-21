@@ -81,6 +81,7 @@ export default function DealerAnalytics() {
         </div>
       </DashboardLayout>
     );
+
   }
 
   return (
@@ -104,7 +105,7 @@ export default function DealerAnalytics() {
               variant="outline"
               onClick={() =>
                 window.open(
-                  `${import.meta.env.VITE_API_BASE_URL}/analytics/dealer/${
+                  `${import.meta.env.VITE_API_BASE_URI}/analytics/dealer/${
                     user.id
                   }/pdf`,
                   "_blank"

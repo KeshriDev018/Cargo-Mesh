@@ -124,7 +124,7 @@ export default function CO2Report() {
                 onClick={() =>
                   window.open(
                     `${
-                      import.meta.env.VITE_API_BASE_URL
+                      import.meta.env.VITE_API_BASE_URI
                     }/bookings/${id}/co2-report/pdf`,
                     "_blank"
                   )

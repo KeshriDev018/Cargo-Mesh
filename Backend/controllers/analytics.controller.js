@@ -332,7 +332,11 @@ export const dealerAnalytics = async (req, res) => {
     });
 
     // BOOKINGS
-    const bookings = await Booking.find({ dealerId }).populate("shipmentId");
+    const bookings = await Booking.find({
+      dealerId,
+      status: { $in: ["delivered"] },
+    }).populate("shipmentId");
+
 
     const bookingStats = {
       requested: 0,
@@ -437,7 +441,11 @@ const buildDealerAnalyticsData = async (dealerId) => {
 
   trucks.forEach((t) => truckStatusCount[t.currentStatus]++);
 
-  const bookings = await Booking.find({ dealerId }).populate("shipmentId");
+   const bookings = await Booking.find({
+     dealerId,
+     status: { $in: ["delivered"] },
+   }).populate("shipmentId");
+
 
   const bookingStats = {
     requested: 0,

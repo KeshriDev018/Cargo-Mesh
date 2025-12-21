@@ -68,7 +68,7 @@ export default function TripManagement() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
         >
-          <h1 className="text-3xl font-bold font-display">Trip Management({bookings.length})</h1>
+          <h1 className="text-3xl font-bold font-display">Trip Management</h1>
           <p className="text-muted-foreground mt-1">
             Track and manage your trips
           </p>

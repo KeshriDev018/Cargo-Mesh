@@ -29,6 +29,19 @@ export const createBooking = async (req, res) => {
     // Dealer ID from truck
     const dealerId = truck.dealerId;
 
+
+    const activeBooking = await Booking.findOne({
+      shipmentId,
+      status: { $in: ["requested","approved", "assigned", "in_transit"] },
+    });
+
+    if (activeBooking) {
+      return res.status(409).json({
+        message: "Shipment already has an active booking",
+      });
+    }
+
+
     // 1️⃣ Create booking
     const booking = await Booking.create({
       shipmentId,
@@ -43,27 +56,35 @@ export const createBooking = async (req, res) => {
     await Shipment.findByIdAndUpdate(shipmentId, {
       status: "booked",
     });
+
+    User.findById(dealerId)
+      .then((dealer) => {
+        if (dealer?.email) {
+          sendEmail({
+            to: dealer.email,
+            subject: "New Booking Request Received",
+            html: `
+              <h3>🚛 New Booking Request</h3>
+              <p>You have received a new shipment booking request.</p>
+              <p><b>Booking ID:</b> ${booking._id}</p>
+              <p>Please log in to CargoMesh to approve or reject this request.</p>
+            `,
+          });
+        }
+      })
+      .catch((err) => console.error("EMAIL ERROR:", err));
     
-    const dealer = await User.findById(dealerId);
-
-    if (dealer?.email) {
-      await sendEmail({
-        to: dealer.email,
-        subject: "New Booking Request Received",
-        html: `
-      <h3>🚛 New Booking Request</h3>
-      <p>You have received a new shipment booking request.</p>
-      <p><b>Booking ID:</b> ${booking._id}</p>
-      <p>Please log in to CargoMesh to approve or reject this request.</p>
-    `,
-      });
-    }
-
-    // 3️⃣ Response
-    return res.status(201).json({
+     res.status(201).json({
       message: "Booking request created",
       booking,
     });
+
+
+    
+
+      return;
+
+    
   } catch (err) {
     console.error("CREATE BOOKING ERROR:", err);
     return res.status(500).json({ message: "Failed to create booking" });
@@ -91,7 +112,7 @@ export const approveBooking = async (req, res) => {
     const warehouse = await User.findById(booking.warehouseId);
 
     if (warehouse?.email) {
-      await sendEmail({
+       sendEmail({
         to: warehouse.email,
         subject: "Booking Approved",
         html: `
@@ -138,7 +159,7 @@ export const rejectBooking = async (req, res) => {
     const warehouse = await User.findById(booking.warehouseId);
 
     if (warehouse?.email) {
-      await sendEmail({
+       sendEmail({
         to: warehouse.email,
         subject: "Booking Rejected",
         html: `
@@ -237,7 +258,7 @@ export const assignTruck = async (req, res) => {
     const warehouse = await User.findById(booking.warehouseId);
 
     if (warehouse?.email) {
-      await sendEmail({
+       sendEmail({
         to: warehouse.email,
         subject: "Truck Assigned to Your Booking",
         html: `

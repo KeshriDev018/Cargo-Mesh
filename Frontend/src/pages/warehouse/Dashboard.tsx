@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Package, Clock, Leaf, TrendingUp, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { RootState } from "@/redux/store";
@@ -10,6 +10,10 @@ import { StatsCard } from "@/components/ui/StatsCard";
 import { DataTable } from "@/components/ui/DataTable";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Button } from "@/components/ui/button";
+import { useFetchShipments } from "../../hooks/useFetchAllShipments.tsx";
+import { fetchBookingsWarehouse } from "@/redux/bookingsSlice.ts";
+import { AppDispatch } from "@/redux/store";
+
 
 const columns = [
   { key: "id", header: "Shipment ID" },
@@ -37,6 +41,20 @@ const bookingColumns = [
 ];
 
 export default function WarehouseDashboard() {
+  const dispatch = useDispatch<AppDispatch>();
+  const { fetchShipments } = useFetchShipments();
+
+  useEffect(() => {
+    fetchShipments();
+  }, []);
+
+  useEffect(() => {
+    dispatch(fetchBookingsWarehouse());
+  }, []);
+
+
+
+
   const shipmentsState = useSelector((s: RootState) => s.shipment);
   const bookingsState = useSelector((s: RootState) => s.bookings);
   const [analytics, setAnalytics] = useState<any | null>(null);

@@ -8,8 +8,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {toast} from "sonner"
 import api from "@/lib/api";
+import CitySelect from "@/hooks/CitySelect";
 
 export default function AddTruck() {
+  
+  const [availableRoutes, setAvailableRoutes] = useState<string[]>([]);
+  const [baseCity, setBaseCity] = useState<string | null>(null);
+  const [currentLocationCity, setCurrentLocationCity] = useState<string | null>(
+    null
+  );
+
+
+
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     truckName: "",
@@ -53,12 +63,9 @@ export default function AddTruck() {
       height: Number(formData.height) || 0,
       maxWeight: Number(formData.maxWeight),
       costPerKm: Number(formData.costPerKm),
-      availableRoutes: formData.availableRoutesText
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean),
-      baseCity: formData.baseCity,
-      currentLocationCity: formData.currentLocationCity,
+      availableRoutes,
+      baseCity,
+      currentLocationCity,
       fuelType: formData.fuelType,
       mileageKmPerLitre: Number(formData.mileageKmPerLitre) || 0,
     };
@@ -225,47 +232,51 @@ export default function AddTruck() {
 
           <div className="space-y-2">
             <Label htmlFor="availableRoutes">
-              Available Routes (comma separated cities)
+              Available Routes (Select City one by one)
             </Label>
-            <Input
-              id="availableRoutes"
-              placeholder="Mumbai, Pune, Nashik"
-              value={formData.availableRoutesText}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  availableRoutesText: e.target.value,
-                })
-              }
+            <CitySelect
+              onSelect={(city) => {
+                if (availableRoutes.includes(city)) {
+                  toast.error("City already added");
+                  return;
+                }
+                setAvailableRoutes((prev) => [...prev, city]);
+              }}
             />
+
+            {/* Show selected route cities */}
+            <div className="flex flex-wrap gap-2 mt-2">
+              {availableRoutes.map((city, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-2 px-3 py-1 rounded-full bg-muted text-sm"
+                >
+                  {city}
+                  <button
+                    type="button"
+                    className="text-destructive font-bold"
+                    onClick={() =>
+                      setAvailableRoutes((prev) =>
+                        prev.filter((_, i) => i !== index)
+                      )
+                    }
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="baseCity">Base City</Label>
-              <Input
-                id="baseCity"
-                placeholder="e.g., Mumbai"
-                value={formData.baseCity}
-                onChange={(e) =>
-                  setFormData({ ...formData, baseCity: e.target.value })
-                }
-              />
+              <CitySelect onSelect={(city) => setBaseCity(city)} />
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="currentLocationCity">Current Location City</Label>
-              <Input
-                id="currentLocationCity"
-                placeholder="e.g., Thane"
-                value={formData.currentLocationCity}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    currentLocationCity: e.target.value,
-                  })
-                }
-              />
+              <CitySelect onSelect={(city) => setCurrentLocationCity(city)} />
             </div>
           </div>
 

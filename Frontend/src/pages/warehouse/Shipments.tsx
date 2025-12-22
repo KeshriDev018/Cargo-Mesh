@@ -27,6 +27,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { setShipments } from "@/redux/shipmentSlice";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useFetchShipments } from "../../hooks/useFetchAllShipments.tsx";
 
 export default function Shipments() {
   const dispatch = useDispatch();
@@ -38,26 +39,16 @@ export default function Shipments() {
   const [editing, setEditing] = useState<any | null>(null);
   const [editData, setEditData] = useState<any | null>(null);
 
-  // ---------------------------------------------
-  // FETCH SHIPMENTS
-  // ---------------------------------------------
-  const fetchShipments = async () => {
-    try {
-      const res = await api.get("/shipments/my");
-      dispatch(setShipments(res.data.shipments));
-    } catch (err) {
-      console.error(err);
-      toast.error("Failed to load shipments");
-    }
-  };
+  
 
   const viewDetails = (s: any) => {
     setSelected(s);
   };
+const { fetchShipments } = useFetchShipments();
 
-  useEffect(() => {
-    fetchShipments();
-  }, []);
+ useEffect(() => {
+   fetchShipments();
+ }, []);
 
   // Initialize edit data when editing target is set
   useEffect(() => {

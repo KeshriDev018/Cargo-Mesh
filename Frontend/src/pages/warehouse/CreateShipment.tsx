@@ -6,6 +6,7 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import CitySelect from "@/hooks/CitySelect.tsx";
 
 import { toast } from "sonner";
 import api from "../../lib/api.ts";
@@ -23,11 +24,17 @@ export default function CreateShipment() {
       fragile: false,
     },
   ]);
-  const [shipmentDetails, setShipmentDetails] = useState({
-    origin: "",
-    destination: "",
-    deadline: "",
-  });
+
+  // const [shipmentDetails, setShipmentDetails] = useState({
+  //   origin: "",
+  //   destination: "",
+  //   deadline: "",
+  // });
+
+  const [originCity, setOriginCity] = useState(null);
+  const [destinationCity, setDestinationCity] = useState(null);
+  const [deadline, setDeadline] = useState("");
+
 
   const addBox = () => {
     setBoxes([
@@ -70,14 +77,49 @@ export default function CreateShipment() {
 
   const totalWeight = boxes.reduce((sum, box) => sum + Number(box.weight), 0);
 
+  const isBoxValid = (box: any) => {
+    return (
+      Number(box.length) > 0 &&
+      Number(box.width) > 0 &&
+      Number(box.height) > 0 &&
+      Number(box.weight) > 0
+    );
+  };
+
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    console.log(originCity);
+    console.log(destinationCity);
+
+     if (!originCity || !destinationCity || !deadline) {
+       toast.error("Please select origin, destination and deadline");
+       return;
+     }
+     if (originCity === destinationCity) {
+       toast.error("Origin and destination cannot be the same");
+       return;
+     }
+
+
+     if (boxes.length < 1) {
+       toast.error("At least one box is required");
+       return;
+     }
+
+     const invalidBox = boxes.find((box) => !isBoxValid(box));
+     if (invalidBox) {
+       toast.error("Each box must have length, width, height and weight");
+       return;
+     }
+
+
     try {
       const payload = {
-        origin: shipmentDetails.origin,
-        destination: shipmentDetails.destination,
-        deadline: shipmentDetails.deadline,
+        origin: originCity,
+        destination: destinationCity,
+        deadline,
         boxes: boxes.map((b) => ({
           length: Number(b.length) || 0,
           width: Number(b.width) || 0,
@@ -125,46 +167,19 @@ export default function CreateShipment() {
             <div className="grid md:grid-cols-3 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="origin">Origin</Label>
-                <Input
-                  id="origin"
-                  placeholder="Mumbai"
-                  value={shipmentDetails.origin}
-                  onChange={(e) =>
-                    setShipmentDetails({
-                      ...shipmentDetails,
-                      origin: e.target.value,
-                    })
-                  }
-                  required
-                />
+                <CitySelect onSelect={(city) => setOriginCity(city)} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="destination">Destination</Label>
-                <Input
-                  id="destination"
-                  placeholder="Delhi"
-                  value={shipmentDetails.destination}
-                  onChange={(e) =>
-                    setShipmentDetails({
-                      ...shipmentDetails,
-                      destination: e.target.value,
-                    })
-                  }
-                  required
-                />
+                <CitySelect onSelect={(city) => setDestinationCity(city)} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="pickupDate">Deadline</Label>
                 <Input
                   id="deadline"
                   type="date"
-                  value={shipmentDetails.deadline}
-                  onChange={(e) =>
-                    setShipmentDetails({
-                      ...shipmentDetails,
-                      deadline: e.target.value,
-                    })
-                  }
+                  value={deadline}
+                  onChange={(e) => setDeadline(e.target.value)}
                   required
                 />
               </div>
@@ -347,7 +362,17 @@ export default function CreateShipment() {
           {/* Submit */}
           <div className="flex items-center justify-end">
             <div>
-              <Button type="submit" variant="hero" size="lg">
+              <Button
+                type="submit"
+                variant="hero"
+                size="lg"
+                disabled={
+                  !originCity ||
+                  !destinationCity ||
+                  !deadline ||
+                  boxes.length < 1
+                }
+              >
                 Create Shipment
               </Button>
             </div>

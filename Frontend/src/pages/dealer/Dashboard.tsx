@@ -19,41 +19,6 @@ import { Button } from "@/components/ui/button";
 import api from "../../lib/api.ts";
 import { toast } from "@/hooks/use-toast";
 
-const recentRequests = [
-  {
-    id: "REQ001",
-    warehouse: "Acme Logistics",
-    route: "Mumbai → Delhi",
-    status: "pending",
-    date: "2024-01-15",
-    amount: "₹12,500",
-  },
-  {
-    id: "REQ002",
-    warehouse: "Swift Supply",
-    route: "Bangalore → Chennai",
-    status: "active",
-    date: "2024-01-14",
-    amount: "₹11,800",
-  },
-  {
-    id: "REQ003",
-    warehouse: "Metro Movers",
-    route: "Pune → Hyderabad",
-    status: "completed",
-    date: "2024-01-13",
-    amount: "₹10,500",
-  },
-  {
-    id: "REQ004",
-    warehouse: "City Cargo",
-    route: "Kolkata → Jaipur",
-    status: "pending",
-    date: "2024-01-12",
-    amount: "₹9,800",
-  },
-];
-
 const columns = [
   {
     key: "_id",

@@ -61,15 +61,15 @@ export default function CO2Report() {
     fetchReport();
   }, [id]);
 
-  
-
   if (loading) {
     return (
       <DashboardLayout userRole="warehouse">
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Generating CO₂ & Fuel Analytics Report...</p>
+            <p className="text-muted-foreground">
+              Generating CO₂ & Fuel Analytics Report...
+            </p>
           </div>
         </div>
       </DashboardLayout>
@@ -103,28 +103,30 @@ export default function CO2Report() {
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-4"
+          className="flex flex-col sm:flex-row sm:items-center gap-4"
         >
           <Button
             variant="ghost"
             size="sm"
             onClick={() => navigate(-1)}
-            className="shrink-0"
+            className="shrink-0 self-start"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back
           </Button>
-          <div>
-            <h1 className="text-3xl font-bold font-display flex items-center gap-2">
-              <Leaf className="h-8 w-8 text-green-600" />
-              CO₂ , Fuel and Environment Impact Report of Your Trip
+          <div className="flex-1">
+            <h1 className="text-2xl sm:text-3xl font-bold font-display flex flex-col sm:flex-row sm:items-center gap-2">
+              <Leaf className="h-6 w-6 sm:h-8 sm:w-8 text-green-600 shrink-0" />
+              <span className="text-center sm:text-left">
+                CO₂, Fuel and Environment Impact Report of Your Trip
+              </span>
               <Button
-                className="ml-9"
+                className="mt-2 sm:mt-0 sm:ml-4 shrink-0"
                 variant="outline"
                 onClick={() =>
                   window.open(
                     `${
-                      import.meta.env.VITE_API_BASE_URI
+                      import.meta.env.VITE_API_BASE_URL
                     }/bookings/${id}/co2-report/pdf`,
                     "_blank"
                   )
@@ -133,7 +135,7 @@ export default function CO2Report() {
                 Download PDF
               </Button>
             </h1>
-            <p className="text-muted-foreground mt-1">
+            <p className="text-muted-foreground mt-1 text-center sm:text-left">
               Environmental impact analysis for Booking #{reportData.bookingId}
             </p>
           </div>
@@ -341,9 +343,9 @@ export default function CO2Report() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-red-50 dark:bg-red-950/20 rounded-lg border border-red-200 dark:border-red-800">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 bg-red-50 dark:bg-red-950/20 rounded-lg border border-red-200 dark:border-red-800 gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+                    <div className="w-4 h-4 bg-red-500 rounded-full shrink-0"></div>
                     <div>
                       <p className="font-medium">Without Route Optimization</p>
                       <p className="text-sm text-muted-foreground">
@@ -351,8 +353,8 @@ export default function CO2Report() {
                       </p>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-2xl font-bold text-red-600">
+                  <div className="text-left sm:text-right">
+                    <p className="text-xl sm:text-2xl font-bold text-red-600">
                       {reportData.emissions.withoutOptimizationKg.toFixed(1)} kg
                     </p>
                     <p className="text-sm text-muted-foreground">
@@ -361,9 +363,9 @@ export default function CO2Report() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800 gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-4 h-4 bg-green-500 rounded-full"></div>
+                    <div className="w-4 h-4 bg-green-500 rounded-full shrink-0"></div>
                     <div>
                       <p className="font-medium">With CargoMesh Optimization</p>
                       <p className="text-sm text-muted-foreground">
@@ -371,8 +373,8 @@ export default function CO2Report() {
                       </p>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-2xl font-bold text-green-600">
+                  <div className="text-left sm:text-right">
+                    <p className="text-xl sm:text-2xl font-bold text-green-600">
                       {reportData.emissions.withOptimizationKg.toFixed(1)} kg
                     </p>
                     <p className="text-sm text-muted-foreground">
@@ -382,7 +384,7 @@ export default function CO2Report() {
                 </div>
 
                 <div className="text-center p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                  <p className="text-lg font-semibold text-blue-600 mb-1">
+                  <p className="text-base sm:text-lg font-semibold text-blue-600 mb-1">
                     🎉 {reportData.emissions.co2SavedKg.toFixed(1)} kg CO₂
                     Saved!
                   </p>

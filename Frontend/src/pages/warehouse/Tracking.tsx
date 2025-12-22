@@ -220,12 +220,12 @@ export default function Tracking() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Status Timeline */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-card rounded-xl p-6 shadow-card border"
+            className="bg-card rounded-xl p-4 sm:p-6 shadow-card border"
           >
             <h2 className="text-lg font-semibold font-display mb-6 flex items-center gap-2">
               <Package className="h-5 w-5 text-primary" />
@@ -282,7 +282,7 @@ export default function Tracking() {
                       </motion.div>
 
                       <div className="flex-1">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                           <h3
                             className={cn(
                               "font-semibold text-base",
@@ -293,7 +293,7 @@ export default function Tracking() {
                           >
                             {step.label}
                           </h3>
-                          <span className="text-xs text-muted-foreground">
+                          <span className="text-xs text-muted-foreground mt-1 sm:mt-0">
                             {step.time}
                           </span>
                         </div>
@@ -388,7 +388,7 @@ export default function Tracking() {
                         </motion.div>
 
                         <div className="flex-1">
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                             <h3
                               className={cn(
                                 "font-semibold text-base",
@@ -399,7 +399,7 @@ export default function Tracking() {
                             >
                               {step.label}
                             </h3>
-                            <span className="text-xs text-muted-foreground">
+                            <span className="text-xs text-muted-foreground mt-1 sm:mt-0">
                               {step.time}
                             </span>
                           </div>
@@ -479,7 +479,7 @@ export default function Tracking() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-card rounded-xl p-6 shadow-card border h-fit"
+            className="bg-card rounded-xl p-4 sm:p-6 shadow-card border h-fit"
           >
             <h2 className="text-lg font-semibold font-display mb-4">
               Shipment Details

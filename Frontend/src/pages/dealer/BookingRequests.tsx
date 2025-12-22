@@ -93,7 +93,6 @@ export default function BookingRequests() {
     }
   };
 
-
   const handleView = (id: string) => {
     const booking = bookings?.find((b) => b._id === id);
 
@@ -125,25 +124,24 @@ export default function BookingRequests() {
   };
 
   /* ---------------------------- REJECT ---------------------------- */
- const handleReject = async (id: string) => {
-   try {
-     setLoading({ id, action: "reject" });
+  const handleReject = async (id: string) => {
+    try {
+      setLoading({ id, action: "reject" });
 
-     await api.put(`/bookings/reject/${id}`);
+      await api.put(`/bookings/reject/${id}`);
 
-     setBookings((prev) => prev.filter((b) => b._id !== id));
+      setBookings((prev) => prev.filter((b) => b._id !== id));
 
-     toast({ title: "Booking rejected" });
-   } catch (err: any) {
-     toast({
-       title: "Reject failed",
-       variant: "destructive",
-     });
-   } finally {
-     setLoading({ id: null, action: null });
-   }
- };
-
+      toast({ title: "Booking rejected" });
+    } catch (err: any) {
+      toast({
+        title: "Reject failed",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading({ id: null, action: null });
+    }
+  };
 
   /* ---------------------------- ASSIGN TRUCK ---------------------------- */
   const handleAssignTruck = async (booking) => {
@@ -186,9 +184,7 @@ export default function BookingRequests() {
       b.status === "assigned" ||
       b.status === "in_transit"
   );
-  const completed = bookings.filter(
-    (b) => b.status === "delivered"
-  );
+  const completed = bookings.filter((b) => b.status === "delivered");
 
   /* ---------------------------- UI ---------------------------- */
 
@@ -237,20 +233,24 @@ export default function BookingRequests() {
                       initial={{ opacity: 0, x: -30 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0 }}
-                      className="bg-card p-6 rounded-xl border"
+                      className="bg-card p-4 sm:p-6 rounded-xl border"
                     >
-                      <div className="flex justify-between items-center gap-4">
-                        <div>
-                          <p className="font-semibold">{b._id}</p>
-                          <StatusBadge status="pending" />
+                      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                          <div>
+                            <p className="font-semibold text-sm sm:text-base">
+                              {b._id}
+                            </p>
+                            <StatusBadge status="pending" />
+                          </div>
                         </div>
 
-                        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-8">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-8">
                           <div>
                             <p className="text-xs text-muted-foreground">
                               Origin
                             </p>
-                            <p className="font-medium">
+                            <p className="font-medium text-sm">
                               {b.shipmentId.origin ?? "—"}
                             </p>
                           </div>
@@ -258,7 +258,7 @@ export default function BookingRequests() {
                             <p className="text-xs text-muted-foreground">
                               Destination
                             </p>
-                            <p className="font-medium">
+                            <p className="font-medium text-sm">
                               {b.shipmentId.destination ?? "—"}
                             </p>
                           </div>
@@ -266,7 +266,7 @@ export default function BookingRequests() {
                             <p className="text-xs text-muted-foreground">
                               Total Weight
                             </p>
-                            <p className="font-medium">
+                            <p className="font-medium text-sm">
                               {b.shipmentId.totalWeight ?? "—"} kg
                             </p>
                           </div>
@@ -274,7 +274,7 @@ export default function BookingRequests() {
                             <p className="text-xs text-muted-foreground">
                               Total Volume
                             </p>
-                            <p className="font-medium">
+                            <p className="font-medium text-sm">
                               {b.shipmentId.totalVolume.toFixed(2) ?? "—"} m³
                             </p>
                           </div>
@@ -282,13 +282,13 @@ export default function BookingRequests() {
                             <p className="text-xs text-muted-foreground">
                               Deadline
                             </p>
-                            <p className="font-medium">
+                            <p className="font-medium text-sm">
                               {b.shipmentId.deadline.split("T")[0] ?? "—"}
                             </p>
                           </div>
                         </div>
 
-                        <div className="flex gap-2">
+                        <div className="flex flex-col sm:flex-row gap-2 sm:gap-2">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button variant="outline" size="icon">
@@ -310,35 +310,39 @@ export default function BookingRequests() {
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
-                          <Button
-                            variant="success"
-                            disabled={loading.id === b._id}
-                            onClick={() => handleApprove(b._id)}
-                          >
-                            {loading.id === b._id &&
-                            loading.action === "approve" ? (
-                              <Loader2 className="h-4 w-4 animate-spin" />
-                            ) : (
-                              <>
-                                <Check className="h-4 w-4 mr-1" /> Approve
-                              </>
-                            )}
-                          </Button>
+                          <div className="flex gap-2">
+                            <Button
+                              variant="success"
+                              disabled={loading.id === b._id}
+                              onClick={() => handleApprove(b._id)}
+                              className="flex-1 sm:flex-none"
+                            >
+                              {loading.id === b._id &&
+                              loading.action === "approve" ? (
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                              ) : (
+                                <>
+                                  <Check className="h-4 w-4 mr-1" /> Approve
+                                </>
+                              )}
+                            </Button>
 
-                          <Button
-                            variant="destructive"
-                            disabled={loading.id === b._id}
-                            onClick={() => handleReject(b._id)}
-                          >
-                            {loading.id === b._id &&
-                            loading.action === "reject" ? (
-                              <Loader2 className="h-4 w-4 animate-spin" />
-                            ) : (
-                              <>
-                                <X className="h-4 w-4 mr-1" /> Reject
-                              </>
-                            )}
-                          </Button>
+                            <Button
+                              variant="destructive"
+                              disabled={loading.id === b._id}
+                              onClick={() => handleReject(b._id)}
+                              className="flex-1 sm:flex-none"
+                            >
+                              {loading.id === b._id &&
+                              loading.action === "reject" ? (
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                              ) : (
+                                <>
+                                  <X className="h-4 w-4 mr-1" /> Reject
+                                </>
+                              )}
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </motion.div>
@@ -358,20 +362,24 @@ export default function BookingRequests() {
                     key={b._id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-card p-6 rounded-xl border"
+                    className="bg-card p-4 sm:p-6 rounded-xl border"
                   >
-                    <div className="flex justify-between items-center gap-4">
-                      <div>
-                        <p className="font-semibold">{b._id}</p>
-                        <StatusBadge status="active" />
+                    <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                        <div>
+                          <p className="font-semibold text-sm sm:text-base">
+                            {b._id}
+                          </p>
+                          <StatusBadge status="active" />
+                        </div>
                       </div>
 
-                      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-8">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-8">
                         <div>
                           <p className="text-xs text-muted-foreground">
                             Origin
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.origin ?? "—"}
                           </p>
                         </div>
@@ -379,7 +387,7 @@ export default function BookingRequests() {
                           <p className="text-xs text-muted-foreground">
                             Destination
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.destination ?? "—"}
                           </p>
                         </div>
@@ -387,7 +395,7 @@ export default function BookingRequests() {
                           <p className="text-xs text-muted-foreground">
                             Total Weight
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.totalWeight ?? "—"} kg
                           </p>
                         </div>
@@ -395,7 +403,7 @@ export default function BookingRequests() {
                           <p className="text-xs text-muted-foreground">
                             Total Volume
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.totalVolume.toFixed(2) ?? "—"} m³
                           </p>
                         </div>
@@ -403,13 +411,13 @@ export default function BookingRequests() {
                           <p className="text-xs text-muted-foreground">
                             Deadline
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.deadline.split("T")[0] ?? "—"}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2 sm:gap-2">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="outline" size="icon">
@@ -437,6 +445,7 @@ export default function BookingRequests() {
                             assigningId === b._id || b.status !== "approved"
                           }
                           onClick={() => handleAssignTruck(b)}
+                          className="flex-1 sm:flex-none"
                         >
                           {assigningId === b._id ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -468,20 +477,24 @@ export default function BookingRequests() {
                     key={b._id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-card p-6 rounded-xl border"
+                    className="bg-card p-4 sm:p-6 rounded-xl border"
                   >
-                    <div className="flex justify-between items-center gap-4">
-                      <div>
-                        <p className="font-semibold">{b._id}</p>
-                        <StatusBadge status="completed" />
+                    <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                        <div>
+                          <p className="font-semibold text-sm sm:text-base">
+                            {b._id}
+                          </p>
+                          <StatusBadge status="completed" />
+                        </div>
                       </div>
 
-                      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-8">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-8">
                         <div>
                           <p className="text-xs text-muted-foreground">
                             Origin
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.origin ?? "—"}
                           </p>
                         </div>
@@ -489,7 +502,7 @@ export default function BookingRequests() {
                           <p className="text-xs text-muted-foreground">
                             Destination
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.destination ?? "—"}
                           </p>
                         </div>
@@ -497,7 +510,7 @@ export default function BookingRequests() {
                           <p className="text-xs text-muted-foreground">
                             Total Weight
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.totalWeight ?? "—"} kg
                           </p>
                         </div>
@@ -505,7 +518,7 @@ export default function BookingRequests() {
                           <p className="text-xs text-muted-foreground">
                             Total Volume
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.shipmentId.totalVolume.toFixed(2) ?? "—"} m³
                           </p>
                         </div>
@@ -513,7 +526,7 @@ export default function BookingRequests() {
                           <p className="text-xs text-muted-foreground">
                             Completed
                           </p>
-                          <p className="font-medium">
+                          <p className="font-medium text-sm">
                             {b.updatedAt
                               ? new Date(b.updatedAt).toLocaleDateString()
                               : "—"}
@@ -521,7 +534,7 @@ export default function BookingRequests() {
                         </div>
                       </div>
 
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2 sm:gap-2">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="outline" size="icon">

@@ -173,7 +173,6 @@ export default function Shipments() {
 
   const handleOptimize = (shipmentId: string) => {
     navigate(`/warehouse/optimize-results/${shipmentId}`);
-
   };
 
   const notBookedShipments = shipments.filter((s: any) =>
@@ -197,9 +196,9 @@ export default function Shipments() {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-2 border-b mb-4">
+        <div className="flex gap-2 border-b mb-4 overflow-x-auto">
           <button
-            className={`px-4 py-2 -mb-px font-medium ${
+            className={`px-3 sm:px-4 py-2 -mb-px font-medium whitespace-nowrap ${
               tab === "notBooked"
                 ? "border-b-2 border-primary text-primary"
                 : "text-muted-foreground"
@@ -210,7 +209,7 @@ export default function Shipments() {
           </button>
 
           <button
-            className={`px-4 py-2 -mb-px font-medium ${
+            className={`px-3 sm:px-4 py-2 -mb-px font-medium whitespace-nowrap ${
               tab === "booked"
                 ? "border-b-2 border-primary text-primary"
                 : "text-muted-foreground"
@@ -231,10 +230,11 @@ export default function Shipments() {
             {notBookedShipments.map((s) => (
               <Card
                 key={s._id}
-                className="p-6 flex items-center justify-between"
+                className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <div>
-                  <h3 className="font-semibold">
+                {/* LEFT */}
+                <div className="flex-1">
+                  <h3 className="font-semibold text-lg">
                     {s.origin} → {s.destination}
                   </h3>
                   <p className="text-sm text-muted-foreground">
@@ -246,7 +246,8 @@ export default function Shipments() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                {/* RIGHT */}
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button variant="ghost" size="icon">
@@ -306,11 +307,11 @@ export default function Shipments() {
             {bookedShipments.map((s) => (
               <Card
                 key={s._id}
-                className="p-6 flex items-center justify-between"
+                className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 {/* LEFT SIDE — Shipment Info */}
-                <div>
-                  <h3 className="font-semibold">
+                <div className="flex-1">
+                  <h3 className="font-semibold text-lg">
                     {s.origin} → {s.destination}
                   </h3>
                   <p className="text-sm text-muted-foreground">
@@ -323,12 +324,14 @@ export default function Shipments() {
                 </div>
 
                 {/* RIGHT SIDE — Action Buttons */}
-                <div className="flex items-center gap-3">
-                  <Button variant="outline" onClick={() => viewDetails(s)}>
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => viewDetails(s)}
+                  >
                     View Details
                   </Button>
-
-                  
                 </div>
               </Card>
             ))}

@@ -71,7 +71,6 @@ export default function Signup() {
       };
     }
 
-    
     try {
       const res = await axios.post("/api/v1/auth/register", payload);
 
@@ -80,7 +79,7 @@ export default function Signup() {
       toast.success("Account created successfully!");
       navigate("/login");
     } catch (err: any) {
-      console.error("Error in registering user",err)
+      console.error("Error in registering user", err);
       toast.error(err.response?.data?.message || "Registration failed");
     }
   };
@@ -88,7 +87,14 @@ export default function Signup() {
   return (
     <div className="min-h-screen flex">
       {/* Left side - Form */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-background">
+      <div className="relative flex-1 flex items-center justify-center px-4 pt-16 pb-8 md:p-8 bg-background">
+        {/* Back to Home */}
+        <Link
+          to="/"
+          className="absolute top-4 left-4 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition"
+        >
+          ← Back to Home
+        </Link>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -117,7 +123,7 @@ export default function Signup() {
           </div>
 
           {/* Role Selection */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <RoleCard
               role="warehouse"
               icon={Building2}

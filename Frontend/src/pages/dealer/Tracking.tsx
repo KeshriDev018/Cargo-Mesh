@@ -261,7 +261,7 @@ export default function Tracking() {
                       </motion.div>
 
                       <div className="flex-1">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                           <h3
                             className={cn(
                               "font-semibold text-base",
@@ -365,7 +365,7 @@ export default function Tracking() {
                         </motion.div>
 
                         <div className="flex-1">
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                             <h3
                               className={cn(
                                 "font-semibold text-base",

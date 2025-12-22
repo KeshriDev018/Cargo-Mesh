@@ -75,22 +75,26 @@ export default function WarehouseAnalytics() {
     <DashboardLayout userRole="warehouse">
       <div className="space-y-8">
         <motion.div
-          className="flex flex-row justify-between"
+          className="flex flex-col sm:flex-row sm:justify-between gap-4"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
         >
           <div>
-            <h1 className="text-3xl font-bold font-display">Analytics</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold font-display">
+              Analytics
+            </h1>
             <p className="text-muted-foreground mt-1">
               Track your logistics performance
             </p>
           </div>
-          <div>
+          <div className="flex-shrink-0">
             <Button
               variant="outline"
+              size="sm"
+              className="w-full sm:w-auto"
               onClick={() =>
                 window.open(
-                  `${import.meta.env.VITE_API_BASE_URI}/analytics/warehouse/${
+                  `${import.meta.env.VITE_API_BASE_URL}/analytics/warehouse/${
                     user.id
                   }/pdf`,
                   "_blank"
@@ -170,12 +174,12 @@ export default function WarehouseAnalytics() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-card rounded-xl p-6 shadow-card border"
+            className="bg-card rounded-xl p-4 sm:p-6 shadow-card border"
           >
-            <h2 className="text-lg font-semibold font-display mb-4">
+            <h2 className="text-base sm:text-lg font-semibold font-display mb-4">
               Shipments Over Time
             </h2>
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={250}>
               <AreaChart data={monthlyData}>
                 <defs>
                   <linearGradient
@@ -226,12 +230,12 @@ export default function WarehouseAnalytics() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="bg-card rounded-xl p-6 shadow-card border"
+            className="bg-card rounded-xl p-4 sm:p-6 shadow-card border"
           >
-            <h2 className="text-lg font-semibold font-display mb-4">
+            <h2 className="text-base sm:text-lg font-semibold font-display mb-4">
               CO₂ Savings (kg)
             </h2>
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={250}>
               <BarChart data={monthlyData}>
                 <CartesianGrid
                   strokeDasharray="3 3"
@@ -297,27 +301,27 @@ export default function WarehouseAnalytics() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
-            className="bg-card rounded-xl p-6 shadow-card border"
+            className="bg-card rounded-xl p-4 sm:p-6 shadow-card border"
           >
-            <h2 className="text-lg font-semibold font-display mb-4">
+            <h2 className="text-base sm:text-lg font-semibold font-display mb-4">
               Top Routes
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {routePerformance.map((route, index) => (
                 <motion.div
                   key={route.route}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.8 + index * 0.1 }}
-                  className="flex items-center justify-between p-3 rounded-lg bg-muted/50"
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-lg bg-muted/50"
                 >
-                  <div>
-                    <p className="font-medium">{route.route}</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium truncate">{route.route}</p>
                     <p className="text-sm text-muted-foreground">
                       {route.trips} trips
                     </p>
                   </div>
-                  <div className="flex items-center gap-1 text-warning">
+                  <div className="flex items-center gap-1 text-warning flex-shrink-0">
                     <span className="font-semibold">{route.rating}</span>
                     <span className="text-sm">★</span>
                   </div>

@@ -9,10 +9,9 @@ import { TruckAnimation } from "@/components/animations/TruckAnimation";
 import axios from "axios";
 import { toast } from "sonner";
 import { useDispatch } from "react-redux";
-import api from "../../lib/api.ts"
+import api from "../../lib/api.ts";
 
 import { setUser, setAccessToken } from "@/redux/authSlice";
-
 
 export default function Login() {
   const navigate = useNavigate();
@@ -24,14 +23,12 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
 
     try {
       const res = await api.post("/auth/login", {
         email,
         password,
       });
-
 
       const user = res.data.user;
       const token = res.data.accessToken;
@@ -44,17 +41,14 @@ export default function Login() {
       if (user.role === "admin") navigate("/admin/dashboard");
       else if (user.role === "dealer") navigate("/dealer/dashboard");
       else navigate("/warehouse/dashboard");
-
     } catch (err: any) {
-
       console.error("LOGIN ERROR:", err.response?.data);
       toast.error(err.response?.data?.message || "Login failed");
-      
     }
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex relative">
       {/* Left side - Illustration */}
       <motion.div
         initial={{ opacity: 0, x: -50 }}
@@ -76,13 +70,33 @@ export default function Login() {
       </motion.div>
 
       {/* Right side - Form */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-background">
+      <div className="relative flex-1 flex items-center justify-center px-4 py-8 md:p-8 bg-background">
+        {/* Back to Home */}
+        <Link
+          to="/"
+          className="absolute top-4 left-4 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition"
+        >
+          ← Back to Home
+        </Link>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="w-full max-w-md space-y-8"
         >
+          <Link to="/" className="mx-auto mb-8 flex w-fit items-center gap-2">
+            <div className="rounded-lg gradient-primary p-2">
+              <svg
+                viewBox="0 0 640 512"
+                className="h-6 w-6 text-primary-foreground"
+                fill="currentColor"
+              >
+                <path d="M48 0C21.5 0 0 21.5 0 48V368c0 26.5 21.5 48 48 48H64c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H48zM416 160h50.7L544 237.3V256H416V160zM112 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm368-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z" />
+              </svg>
+            </div>
+            <span className="text-xl font-bold font-display">CargoMesh</span>
+          </Link>
           <div className="text-center">
             <h1 className="text-2xl font-bold font-display">
               Sign in to your account

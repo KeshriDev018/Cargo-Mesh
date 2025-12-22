@@ -10,8 +10,6 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import api from "../../lib/api.ts";
 
-
-
 export default function CreateShipment() {
   const navigate = useNavigate();
   const [boxes, setBoxes] = useState([
@@ -54,7 +52,7 @@ export default function CreateShipment() {
 
   const updateBox = (
     id: string,
-    field:string,
+    field: string,
     value: number | string | boolean
   ) => {
     setBoxes(
@@ -64,45 +62,42 @@ export default function CreateShipment() {
 
   const totalVolume = boxes
     .reduce(
-      (sum, box) => sum + (Number(box.length) * Number(box.width) * Number(box.height)),
+      (sum, box) =>
+        sum + Number(box.length) * Number(box.width) * Number(box.height),
       0
     )
     .toFixed(2);
 
   const totalWeight = boxes.reduce((sum, box) => sum + Number(box.weight), 0);
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+    try {
+      const payload = {
+        origin: shipmentDetails.origin,
+        destination: shipmentDetails.destination,
+        deadline: shipmentDetails.deadline,
+        boxes: boxes.map((b) => ({
+          length: Number(b.length) || 0,
+          width: Number(b.width) || 0,
+          height: Number(b.height) || 0,
+          weight: Number(b.weight) || 0,
+          description: b.description,
+          fragile: b.fragile,
+        })),
+      };
 
-  try {
-    const payload = {
-      origin: shipmentDetails.origin,
-      destination: shipmentDetails.destination,
-      deadline: shipmentDetails.deadline,
-      boxes: boxes.map((b) => ({
-        length: Number(b.length) || 0,
-        width: Number(b.width) || 0,
-        height: Number(b.height) || 0,
-        weight: Number(b.weight) || 0,
-        description: b.description,
-        fragile: b.fragile,
-      })),
-    };
+      const res = await api.post("/shipments/create", payload);
 
-    const res = await api.post("/shipments/create", payload);
-
-    toast.success("Shipment Created!", {
-      description: "Your shipment has been saved.",
-    });
-    navigate("/warehouse/shipments")
-
-  } catch (err: any) {
-    toast.error(err.response?.data?.message || "Failed to create shipment");
-  }
-};
-
-
+      toast.success("Shipment Created!", {
+        description: "Your shipment has been saved.",
+      });
+      navigate("/warehouse/shipments");
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || "Failed to create shipment");
+    }
+  };
 
   return (
     <DashboardLayout userRole="warehouse">
@@ -217,9 +212,9 @@ const handleSubmit = async (e: React.FormEvent) => {
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                     <div className="space-y-2">
-                      <Label className="flex items-center gap-1">
+                      <Label className="flex items-center gap-1 text-sm">
                         <Ruler className="h-3 w-3" /> Length (m)
                       </Label>
                       <Input
@@ -231,10 +226,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                           updateBox(box.id, "length", e.target.value)
                         }
                         required
+                        className="text-sm"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="flex items-center gap-1">
+                      <Label className="flex items-center gap-1 text-sm">
                         <Ruler className="h-3 w-3" /> Width (m)
                       </Label>
                       <Input
@@ -246,10 +242,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                           updateBox(box.id, "width", e.target.value)
                         }
                         required
+                        className="text-sm"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="flex items-center gap-1">
+                      <Label className="flex items-center gap-1 text-sm">
                         <Ruler className="h-3 w-3" /> Height (m)
                       </Label>
                       <Input
@@ -261,10 +258,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                           updateBox(box.id, "height", e.target.value)
                         }
                         required
+                        className="text-sm"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="flex items-center gap-1">
+                      <Label className="flex items-center gap-1 text-sm">
                         <Scale className="h-3 w-3" /> Weight (kg)
                       </Label>
                       <Input
@@ -276,18 +274,20 @@ const handleSubmit = async (e: React.FormEvent) => {
                           updateBox(box.id, "weight", e.target.value)
                         }
                         required
+                        className="text-sm"
                       />
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-4 mt-4 items-end">
-                    <div className="col-span-2 space-y-2">
+                  <div className="space-y-4 mt-4">
+                    <div className="space-y-2">
                       <Label htmlFor={`description-${box.id}`}>
                         Description
                       </Label>
                       <textarea
                         id={`description-${box.id}`}
                         placeholder="Describe contents of this box"
-                        className="w-full rounded-md border p-2 bg-background text-foreground"
+                        className="w-full rounded-md border p-3 bg-background text-foreground text-sm resize-none"
+                        rows={2}
                         value={box.description || ""}
                         onChange={(e) =>
                           updateBox(box.id, "description", e.target.value)
@@ -295,16 +295,18 @@ const handleSubmit = async (e: React.FormEvent) => {
                       />
                     </div>
                     <div className="flex items-center gap-2">
-                      <label className="flex items-center gap-2">
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={!!box.fragile}
                           onChange={(e) =>
                             updateBox(box.id, "fragile", e.target.checked)
                           }
-                          className="rounded border-border"
+                          className="rounded border-border w-4 h-4"
                         />
-                        <span className="text-sm">Fragile</span>
+                        <span className="text-sm font-medium">
+                          Fragile Item
+                        </span>
                       </label>
                     </div>
                   </div>
@@ -344,8 +346,6 @@ const handleSubmit = async (e: React.FormEvent) => {
 
           {/* Submit */}
           <div className="flex items-center justify-end">
-            
-
             <div>
               <Button type="submit" variant="hero" size="lg">
                 Create Shipment

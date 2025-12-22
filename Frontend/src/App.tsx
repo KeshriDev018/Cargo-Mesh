@@ -29,6 +29,7 @@ import TripManagement from "./pages/dealer/TripManagement";
 import DealerTracking from "./pages/dealer/Tracking";
 import DealerAnalytics from "./pages/dealer/Analytics";
 import ProtectedRoute from "./routes/protectedRoutes";
+import { useEffect } from "react";
 
 // Admin Pages
 import AdminDashboard from "./pages/admin/Dashboard";
@@ -38,7 +39,14 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+const App = () => {
+
+  useEffect(() => {
+    fetch("https://cargomesh-backend-jcqo.onrender.com/health").catch(() => {});
+  }, []);
+
+  
+  return (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <TooltipProvider>
@@ -191,5 +199,6 @@ const App = () => (
     </ThemeProvider>
   </QueryClientProvider>
 );
+};
 
 export default App;

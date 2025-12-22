@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Menu, X, LogOut } from "lucide-react";
+import { Menu, X, LogOut ,Sun,Moon} from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -13,20 +13,16 @@ import { logout as logoutAction } from "@/redux/authSlice";
 interface NavbarProps {
   variant?: "landing" | "dashboard";
 }
-
 export function Navbar({ variant = "landing" }: NavbarProps) {
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
   const user = useSelector((store: any) => store.auth.user);
-
 
   const getDashboardPath = () => {
     if (!user) return "/";
-
     switch (user.role) {
       case "warehouse":
         return "/warehouse/dashboard";
@@ -39,18 +35,15 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
     }
   };
 
-
   const handleLogout = async () => {
     try {
       await api.post("/auth/logout");
-
       dispatch(logoutAction());
       localStorage.removeItem("accessToken");
-
       toast.success("Logged out successfully");
       setMobileMenuOpen(false);
       navigate("/login");
-    } catch (err) {
+    } catch {
       toast.error("Failed to logout");
     }
   };
@@ -62,6 +55,7 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
       transition={{ duration: 0.5 }}
       className="fixed top-0 left-0 right-0 z-50 glass"
     >
+      {/* ================= NAV BAR ================= */}
       <nav className="container mx-auto flex h-16 items-center justify-between px-4">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
@@ -83,51 +77,67 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
               <NavLink href="#why-cargomesh">Why CargoMesh</NavLink>
             </div>
 
-            {/* Desktop Auth Buttons */}
-            <div className="hidden md:flex items-center gap-4">
-              {!user ? (
-                <>
-                  <Link to="/login">
-                    <Button variant="outline">Log In</Button>
-                  </Link>
-                  <Link to="/signup">
-                    <Button variant="hero">Get Started</Button>
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <Link to={getDashboardPath()}>
-                    <Button variant="hero">Dashboard</Button>
-                  </Link>
+            {/* Right Actions */}
+            <div className="flex items-center gap-2">
+              {/* Theme Toggle (ALWAYS visible) */}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                className="rounded-full"
+              >
+                {theme === "dark" ? (
+                  <Sun className="h-5 w-5" />
+                ) : (
+                  <Moon className="h-5 w-5" />
+                )}
+              </Button>
 
-                  <Button
-                    variant="destructive"
-                    onClick={handleLogout}
-                    className="flex items-center gap-2"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    Logout
-                  </Button>
-                </>
-              )}
+              {/* Desktop Auth */}
+              <div className="hidden md:flex items-center gap-4">
+                {!user ? (
+                  <>
+                    <Link to="/login">
+                      <Button variant="outline">Log In</Button>
+                    </Link>
+                    <Link to="/signup">
+                      <Button variant="hero">Get Started</Button>
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link to={getDashboardPath()}>
+                      <Button variant="hero">Dashboard</Button>
+                    </Link>
+                    <Button
+                      variant="destructive"
+                      onClick={handleLogout}
+                      className="flex items-center gap-2"
+                    >
+                      <LogOut className="h-4 w-4" />
+                      Logout
+                    </Button>
+                  </>
+                )}
+              </div>
+
+              {/* Mobile Toggle */}
+              <button
+                className="md:hidden"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              >
+                {mobileMenuOpen ? (
+                  <X className="h-6 w-6" />
+                ) : (
+                  <Menu className="h-6 w-6" />
+                )}
+              </button>
             </div>
-
-            {/* Mobile Menu Toggle */}
-            <button
-              className="md:hidden"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </button>
           </>
         )}
       </nav>
 
-      {/* Mobile Menu */}
+      {/* ================= MOBILE MENU ================= */}
       {mobileMenuOpen && variant === "landing" && (
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -139,7 +149,6 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
             <NavLinkMobile href="#how-it-works">How It Works</NavLinkMobile>
             <NavLinkMobile href="#why-cargomesh">Why CargoMesh</NavLinkMobile>
 
-            {/* Mobile Auth Buttons */}
             {!user ? (
               <div className="flex flex-col gap-3 pt-4">
                 <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
@@ -163,7 +172,6 @@ export function Navbar({ variant = "landing" }: NavbarProps) {
                     Dashboard
                   </Button>
                 </Link>
-
                 <Button
                   variant="destructive"
                   onClick={handleLogout}

@@ -4,6 +4,7 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { DataTable } from "@/components/ui/DataTable";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Eye, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -137,7 +138,68 @@ export default function Bookings() {
           {loading ? (
             <div className="p-6 text-center">Loading...</div>
           ) : (
-            <DataTable columns={columns} data={filteredBookings} />
+            <>
+              {/* Desktop DataTable */}
+              <div className="hidden sm:block">
+                <DataTable columns={columns} data={filteredBookings} />
+              </div>
+
+              {/* Mobile Cards */}
+              <div className="sm:hidden space-y-4">
+                {filteredBookings.length === 0 ? (
+                  <Card className="p-6 text-center">No bookings found.</Card>
+                ) : (
+                  filteredBookings.map((booking) => (
+                    <Card key={booking.id} className="p-4">
+                      <div className="space-y-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                          <h3 className="font-semibold text-lg break-words min-w-0">
+                            Booking #{booking.id}
+                          </h3>
+                          <StatusBadge status={booking.status as any} />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div>
+                            <p className="text-muted-foreground">Shipment</p>
+                            <p className="font-medium">{booking.shipmentId}</p>
+                          </div>
+                          <div>
+                            <p className="text-muted-foreground">Truck</p>
+                            <p className="font-medium">{booking.truck}</p>
+                          </div>
+                          <div>
+                            <p className="text-muted-foreground">Dealer</p>
+                            <p className="font-medium">{booking.dealer}</p>
+                          </div>
+                          <div>
+                            <p className="text-muted-foreground">Date</p>
+                            <p className="font-medium">{booking.date}</p>
+                          </div>
+                        </div>
+
+                        <div className="flex gap-2 pt-2 border-t">
+                          <Link to={`/warehouse/tracking/${booking.id}`}>
+                            <Button variant="outline" size="sm">
+                              <Eye className="h-4 w-4 mr-1" />
+                              Track
+                            </Button>
+                          </Link>
+                          {booking.status === "delivered" && (
+                            <Link to={`/warehouse/co2-report/${booking.id}`}>
+                              <Button variant="outline" size="sm">
+                                <FileText className="h-4 w-4 mr-1" />
+                                Trip Report
+                              </Button>
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    </Card>
+                  ))
+                )}
+              </div>
+            </>
           )}
         </motion.div>
       </div>

@@ -44,7 +44,6 @@ export default function OptimizeResults() {
     return "Cost Potential";
   };
 
-
   const getEnvironmentalImpactLabel = (score: number) => {
     if (score >= 90) return "Eco Optimal";
     if (score >= 70) return "Low Impact";
@@ -52,7 +51,6 @@ export default function OptimizeResults() {
     if (score >= 30) return "Eco Improving";
     return "Eco Potential";
   };
-
 
   const getMetricColor = (label: string) => {
     if (
@@ -131,40 +129,39 @@ export default function OptimizeResults() {
     }
   })();
 
- const handleBook = async (truckId: string) => {
-   if (!shipmentId) {
-     toast({
-       title: "Missing shipment",
-       description: "Shipment id is not available.",
-     });
-     return;
-   }
+  const handleBook = async (truckId: string) => {
+    if (!shipmentId) {
+      toast({
+        title: "Missing shipment",
+        description: "Shipment id is not available.",
+      });
+      return;
+    }
 
-   try {
-     setBookingLoadingId(truckId);
-     const res = await api.post(`/bookings/create`, { shipmentId, truckId });
-     toast({
-       title: res.data.message || "Booking Request Sent!",
-       description: "The dealer will confirm your booking shortly.",
-     });
+    try {
+      setBookingLoadingId(truckId);
+      const res = await api.post(`/bookings/create`, { shipmentId, truckId });
+      toast({
+        title: res.data.message || "Booking Request Sent!",
+        description: "The dealer will confirm your booking shortly.",
+      });
 
-     setBookingLoadingId(null);
-     navigate("/warehouse/shipments");
-     // refresh bookings list in warehouse store
-     try {
-       (dispatch as AppDispatch)(fetchBookingsWarehouse());
-     } catch {}
-     // optionally navigate to warehouse bookings or refresh data
-   } catch (err: any) {
-     console.error(err);
-     toast({
-       title: "Booking failed",
-       description: err.response?.data?.message || "Failed to create booking",
-     });
-     setBookingLoadingId(null);
-   }
- };
-
+      setBookingLoadingId(null);
+      navigate("/warehouse/shipments");
+      // refresh bookings list in warehouse store
+      try {
+        (dispatch as AppDispatch)(fetchBookingsWarehouse());
+      } catch {}
+      // optionally navigate to warehouse bookings or refresh data
+    } catch (err: any) {
+      console.error(err);
+      toast({
+        title: "Booking failed",
+        description: err.response?.data?.message || "Failed to create booking",
+      });
+      setBookingLoadingId(null);
+    }
+  };
 
   return (
     <DashboardLayout userRole="warehouse">
@@ -173,7 +170,7 @@ export default function OptimizeResults() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
         >
-          <h1 className="text-3xl font-bold font-display">
+          <h1 className="text-2xl sm:text-3xl font-bold font-display">
             Optimization Results
           </h1>
           <p className="text-muted-foreground mt-1">
@@ -325,7 +322,7 @@ export default function OptimizeResults() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-6">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
                       <MetricBadge
                         icon={BarChart3}
                         label="Optimization Score"
@@ -357,7 +354,7 @@ export default function OptimizeResults() {
                       />
                     </div>
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 ">
                       <div className="text-right">
                         <p className="text-sm text-muted-foreground">Price</p>
                         <p className="text-xl font-bold font-display">
@@ -368,6 +365,7 @@ export default function OptimizeResults() {
                         variant={truck.recommended ? "hero" : "outline"}
                         onClick={() => handleBook(truck.id)}
                         disabled={bookingLoadingId === truck.id}
+                        className="self-end sm:self-auto"
                       >
                         <Check className="h-4 w-4 mr-2" />
                         {bookingLoadingId === truck.id ? "Booking..." : "Book"}

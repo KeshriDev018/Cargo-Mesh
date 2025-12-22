@@ -85,12 +85,12 @@ export default function WarehouseDashboard() {
     <DashboardLayout userRole="warehouse">
       <div className="space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
           >
-            <h1 className="text-3xl font-bold font-display">
+            <h1 className="text-2xl sm:text-3xl font-bold font-display">
               Warehouse Dashboard
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -98,7 +98,7 @@ export default function WarehouseDashboard() {
             </p>
           </motion.div>
           <Link to="/warehouse/create-shipment">
-            <Button variant="hero">
+            <Button variant="hero" className="w-full sm:w-auto">
               <Plus className="h-4 w-4 mr-2" />
               New Shipment
             </Button>
@@ -106,7 +106,7 @@ export default function WarehouseDashboard() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <StatsCard
             title="Total Shipments"
             value={(
@@ -182,7 +182,9 @@ export default function WarehouseDashboard() {
               View All
             </Link>
           </div>
-          <DataTable columns={columns} data={recentShipments} />
+          
+            <DataTable columns={columns} data={recentShipments} />
+          
         </motion.div>
 
         {/* Recent Bookings */}
@@ -202,7 +204,9 @@ export default function WarehouseDashboard() {
               View All
             </Link>
           </div>
-          <DataTable columns={bookingColumns} data={recentBookings} />
+          
+            <DataTable columns={bookingColumns} data={recentBookings} />
+          
         </motion.div>
       </div>
     </DashboardLayout>

@@ -1,3 +1,4 @@
+Deployed Link : https://cargo-mesh.vercel.app/
 
 🚛 CargoMesh – Intelligent Truck Loading, Fleet Optimization & Real-Time Logistics Platform
 

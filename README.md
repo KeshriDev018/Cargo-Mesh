@@ -1,3 +1,5 @@
+Deployed Link : https://cargo-mesh.vercel.app/
+DemoVideo Link: https://youtu.be/OZ0eQnWp-JU
 
 🚛 CargoMesh – Intelligent Truck Loading, Fleet Optimization & Real-Time Logistics Platform
 
@@ -22,6 +24,10 @@ This platform provides:
 -Scalable multi-role architecture
 
 CargoMesh brings intelligence, automation, and transparency to logistics operations — similar to how Delhivery, Rivigo, Amazon Transport & DHL work internally.
+
+
+<img width="1892" height="907" alt="image" src="https://github.com/user-attachments/assets/acf129c5-5b61-41fb-ae53-f0d4a29ecd7d" />
+
 
 
 🌐 Table of Contents
@@ -190,6 +196,10 @@ CargoMesh automates all of this with algorithms.
 -Returns Top 10 Best Trucks sorted by score.
 
 
+<img width="1897" height="914" alt="image" src="https://github.com/user-attachments/assets/7cb474a4-ff84-49a8-9d20-6f69b62b6d06" />
+
+
+
 
 
 🛰️ Live Tracking Simulation
@@ -207,6 +217,10 @@ CargoMesh automates all of this with algorithms.
 -Progress percentage
 
 -Looks like Amazon / Delhivery-style real-time tracking
+
+
+<img width="1919" height="910" alt="image" src="https://github.com/user-attachments/assets/0fd12f60-e5c6-4b56-8217-bf6ecb7ffc1d" />
+
 
 
 ──────────────────────────────────────────

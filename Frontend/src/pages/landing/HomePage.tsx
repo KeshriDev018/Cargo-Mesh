@@ -42,7 +42,7 @@ export default function HomePage() {
       <Navbar />
 
       {/* ================= HERO SECTION WITH VIDEO BACKGROUND ================= */}
-      <section className="relative min-h-screen max-h-screen flex items-center overflow-hidden">
+      <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
         {/* Video Background */}
         <div className="absolute inset-0 w-full h-full">
           <video
@@ -59,7 +59,7 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-br from-black/75 via-black/65 to-orange-900/40" />
 
           {/* Animated particles */}
-          <div className="absolute inset-0">
+          <div className="absolute inset-0 hidden md:block">
             {[...Array(6)].map((_, i) => (
               <motion.div
                 key={i}
@@ -82,21 +82,21 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative z-10 container mx-auto px-4 pt-32 pb-16 md:pt-40 md:pb-20">
+        <div className="relative z-10 container mx-auto px-4 py-16 sm:py-20 md:pt-24 md:pb-16 lg:pt-28 lg:pb-20">
           <div className="max-w-6xl mx-auto">
             {/* Main Content - Centered */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="text-center space-y-6 mt-8 md:mt-12"
+              className="text-center space-y-4 sm:space-y-6"
             >
               {/* Badge with animation */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/30 text-sm font-semibold text-white shadow-lg"
+                className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/30 text-sm sm:text-base font-semibold text-white shadow-lg"
               >
                 <motion.div
                   className="w-2 h-2 bg-orange-500 rounded-full"
@@ -104,18 +104,18 @@ export default function HomePage() {
                   transition={{ duration: 2, repeat: Infinity }}
                 />
                 <span className="flex items-center gap-2">
-                  <Zap className="w-4 h-4" />
+                  <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
                   The Future of Logistics is Here
                 </span>
               </motion.div>
 
               {/* Main Headline with stagger effect */}
-              <motion.div className="space-y-3">
+              <motion.div className="space-y-2 sm:space-y-3">
                 <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="text-4xl md:text-5xl lg:text-7xl font-bold leading-[1.1] text-white tracking-tight"
+                  className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-white tracking-tight px-2"
                 >
                   <motion.span
                     initial={{ opacity: 0, y: 20 }}
@@ -123,7 +123,7 @@ export default function HomePage() {
                     transition={{ delay: 0.4 }}
                     className="block"
                   >
-                    Optimize Every Mile
+                    Optimize Every Mile of
                   </motion.span>
                   <motion.span
                     initial={{ opacity: 0, y: 20 }}
@@ -131,7 +131,7 @@ export default function HomePage() {
                     transition={{ delay: 0.6 }}
                     className="block"
                   >
-                    of Your{" "}
+                    Your{" "}
                     <span className="bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent">
                       Supply Chain
                     </span>
@@ -144,9 +144,9 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1 }}
-                className="max-w-3xl mx-auto space-y-2"
+                className="max-w-3xl mx-auto space-y-2 px-4"
               >
-                <p className="text-lg md:text-xl text-white/90 font-light leading-relaxed">
+                <p className="text-lg sm:text-xl md:text-2xl text-white/90 font-light leading-relaxed">
                   Powered by{" "}
                   <span className="text-orange-400 font-semibold">
                     Smart Algorithms
@@ -156,7 +156,7 @@ export default function HomePage() {
                     Sustainable Logistics
                   </span>
                 </p>
-                <p className="text-sm md:text-base text-white/70 leading-relaxed">
+                <p className="text-sm sm:text-base md:text-lg text-white/70 leading-relaxed">
                   Connect warehouses • Optimize routes • Track shipments • Save
                   costs • Reduce emissions
                 </p>
@@ -167,7 +167,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.2 }}
-                className="flex flex-col sm:flex-row gap-4 justify-center pt-4"
+                className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center pt-2 sm:pt-4 px-4"
               >
                 {!user ? (
                   <>
@@ -196,13 +196,13 @@ export default function HomePage() {
                         className="text-sm px-7 py-3.5 h-auto bg-white/10 backdrop-blur-xl border-2 border-white/40 text-white hover:bg-white/20 hover:border-white/60 transition-all duration-300 font-semibold"
                         asChild
                       >
-                        <Link
-                          to="#features"
+                        <a
+                          href="#how-it-works"
                           className="flex items-center gap-2"
                         >
                           <BarChart3 className="w-4 h-4" />
                           See How It Works
-                        </Link>
+                        </a>
                       </Button>
                     </motion.div>
                   </>
@@ -230,19 +230,19 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.4 }}
-                className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto pt-8"
+                className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto pt-6 sm:pt-8 px-4"
               >
                 <motion.div
                   whileHover={{ y: -4, scale: 1.02 }}
-                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-4 text-center overflow-hidden group cursor-pointer"
+                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-3 sm:p-4 text-center overflow-hidden group cursor-pointer"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative">
-                    <CheckCircle className="w-6 h-6 text-white mb-2 mx-auto" />
-                    <div className="text-3xl md:text-4xl font-bold text-white mb-1">
+                    <CheckCircle className="w-6 h-6 sm:w-7 sm:h-7 text-white mb-2 mx-auto" />
+                    <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-1">
                       98%
                     </div>
-                    <div className="text-xs md:text-sm text-white/75 font-medium">
+                    <div className="text-sm sm:text-base text-white/75 font-medium">
                       On-Time Delivery
                     </div>
                   </div>
@@ -250,15 +250,15 @@ export default function HomePage() {
 
                 <motion.div
                   whileHover={{ y: -4, scale: 1.02 }}
-                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-4 text-center overflow-hidden group cursor-pointer"
+                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-3 sm:p-4 text-center overflow-hidden group cursor-pointer"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-orange-500/0 to-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative">
-                    <TrendingDown className="w-6 h-6 text-orange-400 mb-2 mx-auto" />
-                    <div className="text-3xl md:text-4xl font-bold text-orange-400 mb-1">
+                    <TrendingDown className="w-5 h-5 sm:w-6 sm:h-6 text-orange-400 mb-2 mx-auto" />
+                    <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-orange-400 mb-1">
                       35%
                     </div>
-                    <div className="text-xs md:text-sm text-white/75 font-medium">
+                    <div className="text-xs sm:text-sm text-white/75 font-medium">
                       Cost Savings
                     </div>
                   </div>
@@ -266,15 +266,15 @@ export default function HomePage() {
 
                 <motion.div
                   whileHover={{ y: -4, scale: 1.02 }}
-                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-4 text-center overflow-hidden group cursor-pointer"
+                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-3 sm:p-4 text-center overflow-hidden group cursor-pointer"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-green-500/0 to-green-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative">
-                    <Leaf className="w-6 h-6 text-green-400 mb-2 mx-auto" />
-                    <div className="text-3xl md:text-4xl font-bold text-green-400 mb-1">
+                    <Leaf className="w-5 h-5 sm:w-6 sm:h-6 text-green-400 mb-2 mx-auto" />
+                    <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-green-400 mb-1">
                       42%
                     </div>
-                    <div className="text-xs md:text-sm text-white/75 font-medium">
+                    <div className="text-xs sm:text-sm text-white/75 font-medium">
                       Less CO₂
                     </div>
                   </div>
@@ -282,15 +282,15 @@ export default function HomePage() {
 
                 <motion.div
                   whileHover={{ y: -4, scale: 1.02 }}
-                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-4 text-center overflow-hidden group cursor-pointer"
+                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-3 sm:p-4 text-center overflow-hidden group cursor-pointer"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative">
-                    <MapPin className="w-6 h-6 text-blue-400 mb-2 mx-auto" />
-                    <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-1">
+                    <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400 mb-2 mx-auto" />
+                    <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-400 mb-1">
                       24/7
                     </div>
-                    <div className="text-xs md:text-sm text-white/75 font-medium">
+                    <div className="text-xs sm:text-sm text-white/75 font-medium">
                       Live Tracking
                     </div>
                   </div>
@@ -302,12 +302,12 @@ export default function HomePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.6 }}
-                className="pt-4"
+                className="pt-3 sm:pt-4 pb-4 sm:pb-8 px-4"
               >
-                <div className="inline-flex items-center gap-2 text-white/60 text-sm">
-                  <Star className="w-4 h-4 text-orange-400 fill-orange-400" />
+                <div className="inline-flex items-center gap-2 text-white/60 text-sm sm:text-base">
+                  <Star className="w-3 h-3 sm:w-4 sm:h-4 text-orange-400 fill-orange-400" />
                   <span>Trusted by 500+ companies worldwide</span>
-                  <Star className="w-4 h-4 text-orange-400 fill-orange-400" />
+                  <Star className="w-3 h-3 sm:w-4 sm:h-4 text-orange-400 fill-orange-400" />
                 </div>
               </motion.div>
             </motion.div>
@@ -316,7 +316,7 @@ export default function HomePage() {
 
         {/* Enhanced Scroll Indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex"
           animate={{ y: [0, 12, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >

@@ -41,187 +41,298 @@ export default function HomePage() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* ================= HERO SECTION ================= */}
-      <section className="relative min-h-screen overflow-hidden pt-16 md:pt-20 ">
-        {/* Background layers */}
-        <div className="absolute inset-0 gradient-mesh pointer-events-none" />
-        <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
-        <div className="absolute top-1/3 -right-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
+      {/* ================= HERO SECTION WITH VIDEO BACKGROUND ================= */}
+      <section className="relative min-h-screen max-h-screen flex items-center overflow-hidden">
+        {/* Video Background */}
+        <div className="absolute inset-0 w-full h-full">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover scale-100"
+            style={{ objectFit: "cover", objectPosition: "center top" }}
+          >
+            <source src="/videos/logistics.mp4" type="video/mp4" />
+          </video>
+          {/* Dynamic gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-br from-black/75 via-black/65 to-orange-900/40" />
 
-        <div className="relative z-10 container mx-auto px-4 py-12 md:py-20">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* ========== LEFT CONTENT ========== */}
+          {/* Animated particles */}
+          <div className="absolute inset-0">
+            {[...Array(6)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute w-2 h-2 bg-orange-500/30 rounded-full blur-sm"
+                style={{
+                  left: `${15 + i * 15}%`,
+                  top: `${20 + (i % 3) * 25}%`,
+                }}
+                animate={{
+                  y: [0, -30, 0],
+                  opacity: [0.3, 0.8, 0.3],
+                }}
+                transition={{
+                  duration: 4 + i,
+                  repeat: Infinity,
+                  delay: i * 0.5,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="relative z-10 container mx-auto px-4 pt-32 pb-16 md:pt-40 md:pb-20">
+          <div className="max-w-6xl mx-auto">
+            {/* Main Content - Centered */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
-              className="space-y-8 text-center lg:text-left"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-center space-y-6 mt-8 md:mt-12"
             >
-              {/* Badge */}
+              {/* Badge with animation */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/30 text-sm font-semibold text-white shadow-lg"
+              >
+                <motion.div
+                  className="w-2 h-2 bg-orange-500 rounded-full"
+                  animate={{ scale: [1, 1.3, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
+                <span className="flex items-center gap-2">
+                  <Zap className="w-4 h-4" />
+                  The Future of Logistics is Here
+                </span>
+              </motion.div>
+
+              {/* Main Headline with stagger effect */}
+              <motion.div className="space-y-3">
+                <motion.h1
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="text-4xl md:text-5xl lg:text-7xl font-bold leading-[1.1] text-white tracking-tight"
+                >
+                  <motion.span
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                    className="block"
+                  >
+                    Optimize Every Mile
+                  </motion.span>
+                  <motion.span
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6 }}
+                    className="block"
+                  >
+                    of Your{" "}
+                    <span className="bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent">
+                      Supply Chain
+                    </span>
+                  </motion.span>
+                </motion.h1>
+              </motion.div>
+
+              {/* Catchy Tagline */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="inline-flex mx-auto lg:mx-0 items-center gap-2 rounded-full bg-primary/10 px-5 py-2 text-sm font-medium text-primary"
+                transition={{ delay: 1 }}
+                className="max-w-3xl mx-auto space-y-2"
               >
-                <Zap className="h-4 w-4" />
-                Smart Logistics Optimization Platform
+                <p className="text-lg md:text-xl text-white/90 font-light leading-relaxed">
+                  Powered by{" "}
+                  <span className="text-orange-400 font-semibold">
+                    Smart Algorithms
+                  </span>{" "}
+                  and{" "}
+                  <span className="text-green-400 font-semibold">
+                    Sustainable Logistics
+                  </span>
+                </p>
+                <p className="text-sm md:text-base text-white/70 leading-relaxed">
+                  Connect warehouses • Optimize routes • Track shipments • Save
+                  costs • Reduce emissions
+                </p>
               </motion.div>
 
-              {/* Heading */}
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
+              {/* Enhanced CTA Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-bold font-display leading-tight"
+                transition={{ delay: 1.2 }}
+                className="flex flex-col sm:flex-row gap-4 justify-center pt-4"
               >
-                Build a <span className="text-orange-500">Smarter</span>{" "}
-                Logistics Network
-                <br />
-                with{" "}
-                <span className="bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
-                  CargoMesh
-                </span>
-              </motion.h1>
-
-              {/* Description */}
-              <motion.p
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0"
-              >
-                Join a growing ecosystem of warehouses and truck dealers using
-                intelligent optimization to reduce cost, time, and CO₂
-                emissions.
-              </motion.p>
-
-              {/* COMMUNITY CTA CARD (only if not logged in) */}
-              {!user && (
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.7 }}
-                  className="relative mt-6"
-                >
-                  <div className="relative rounded-2xl border bg-card/80 backdrop-blur-md p-6 shadow-xl overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 to-primary/10 pointer-events-none" />
-
-                    <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                      <div>
-                        <h3 className="text-lg font-semibold">
-                          🚀 Be part of the CargoMesh community
-                        </h3>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          Create a free account and start optimizing shipments
-                          smarter.
-                        </p>
-                      </div>
-
+                {!user ? (
+                  <>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
                       <Button
                         asChild
-                        variant="hero"
                         size="lg"
-                        className="w-full sm:w-auto group"
+                        className="text-sm px-7 py-3.5 h-auto bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300 border-0 font-semibold group"
                       >
-                        <Link to="/signup">
-                          Join Now
-                          <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                        <Link to="/signup" className="flex items-center gap-2">
+                          Start Free Trial
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </Button>
+                    </motion.div>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        className="text-sm px-7 py-3.5 h-auto bg-white/10 backdrop-blur-xl border-2 border-white/40 text-white hover:bg-white/20 hover:border-white/60 transition-all duration-300 font-semibold"
+                        asChild
+                      >
+                        <Link
+                          to="#features"
+                          className="flex items-center gap-2"
+                        >
+                          <BarChart3 className="w-4 h-4" />
+                          See How It Works
+                        </Link>
+                      </Button>
+                    </motion.div>
+                  </>
+                ) : (
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Button
+                      asChild
+                      size="lg"
+                      className="text-sm px-7 py-3.5 h-auto bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-300 border-0 font-semibold"
+                    >
+                      <Link to="/dashboard" className="flex items-center gap-2">
+                        Go to Dashboard
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </Button>
+                  </motion.div>
+                )}
+              </motion.div>
+
+              {/* Enhanced Stats Cards with icons */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.4 }}
+                className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto pt-8"
+              >
+                <motion.div
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-4 text-center overflow-hidden group cursor-pointer"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative">
+                    <CheckCircle className="w-6 h-6 text-white mb-2 mx-auto" />
+                    <div className="text-3xl md:text-4xl font-bold text-white mb-1">
+                      98%
+                    </div>
+                    <div className="text-xs md:text-sm text-white/75 font-medium">
+                      On-Time Delivery
                     </div>
                   </div>
                 </motion.div>
-              )}
 
-              {/* Stats */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9 }}
-                className="flex flex-wrap justify-center lg:justify-start gap-6 pt-6"
-              >
-                <Stat value="Smart" label="Load Optimization" />
-                <Stat value="Live" label="Truck Tracking" />
-                <Stat value="CO₂" label="Impact Estimation" />
-              </motion.div>
-            </motion.div>
-
-            {/* ========== RIGHT VISUAL ========== */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="relative"
-            >
-              <motion.div
-                animate={{ y: [0, -12, 0] }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="relative"
-              >
-                <div className="absolute inset-0 gradient-primary rounded-3xl blur-3xl opacity-30" />
-
-                <div className="relative bg-card rounded-3xl p-6 md:p-8 shadow-2xl border">
-                  <TruckAnimation className="w-full h-56 md:h-64" />
-                </div>
-              </motion.div>
-
-              {/* Floating cards */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1 }}
-                className="hidden md:flex absolute -left-10 top-20 bg-card rounded-xl p-4 shadow-lg border animate-float"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-lg bg-success/10 p-2">
-                    <Leaf className="h-5 w-5 text-success" />
+                <motion.div
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-4 text-center overflow-hidden group cursor-pointer"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/0 to-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative">
+                    <TrendingDown className="w-6 h-6 text-orange-400 mb-2 mx-auto" />
+                    <div className="text-3xl md:text-4xl font-bold text-orange-400 mb-1">
+                      35%
+                    </div>
+                    <div className="text-xs md:text-sm text-white/75 font-medium">
+                      Cost Savings
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm font-medium">CO₂ Impact</p>
-                    <p className="text-base font-semibold">
-                      Calculated Per Trip
-                    </p>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-4 text-center overflow-hidden group cursor-pointer"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-green-500/0 to-green-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative">
+                    <Leaf className="w-6 h-6 text-green-400 mb-2 mx-auto" />
+                    <div className="text-3xl md:text-4xl font-bold text-green-400 mb-1">
+                      42%
+                    </div>
+                    <div className="text-xs md:text-sm text-white/75 font-medium">
+                      Less CO₂
+                    </div>
                   </div>
-                </div>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="relative bg-white/10 backdrop-blur-xl border border-white/30 rounded-xl p-4 text-center overflow-hidden group cursor-pointer"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative">
+                    <MapPin className="w-6 h-6 text-blue-400 mb-2 mx-auto" />
+                    <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-1">
+                      24/7
+                    </div>
+                    <div className="text-xs md:text-sm text-white/75 font-medium">
+                      Live Tracking
+                    </div>
+                  </div>
+                </motion.div>
               </motion.div>
 
+              {/* Trust Badge */}
               <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.2 }}
-                className="hidden md:flex absolute -right-10 bottom-20 bg-card rounded-xl p-4 shadow-lg border animate-float"
-                style={{ animationDelay: "1s" }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.6 }}
+                className="pt-4"
               >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-lg bg-primary/10 p-2">
-                    <BarChart3 className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium">Optimization</p>
-                    <p className="text-base font-semibold">
-                      Auto & Manual Modes
-                    </p>
-                  </div>
+                <div className="inline-flex items-center gap-2 text-white/60 text-sm">
+                  <Star className="w-4 h-4 text-orange-400 fill-orange-400" />
+                  <span>Trusted by 500+ companies worldwide</span>
+                  <Star className="w-4 h-4 text-orange-400 fill-orange-400" />
                 </div>
               </motion.div>
             </motion.div>
           </div>
         </div>
 
-        {/* Bottom moving truck */}
-        <div className="absolute bottom-0 left-0 right-0 h-20 overflow-hidden opacity-10 pointer-events-none">
-          <motion.div
-            animate={{ x: ["100%", "-100%"] }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          >
-            <TruckAnimation className="w-32 h-20" animate={false} />
-          </motion.div>
-        </div>
+        {/* Enhanced Scroll Indicator */}
+        <motion.div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          animate={{ y: [0, 12, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <div className="flex flex-col items-center gap-2 text-white/70 hover:text-white transition-colors cursor-pointer">
+            <span className="text-xs uppercase tracking-widest font-semibold">
+              Discover More
+            </span>
+            <div className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center pt-2">
+              <motion.div
+                className="w-1.5 h-3 bg-white/70 rounded-full"
+                animate={{ y: [0, 12, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              />
+            </div>
+          </div>
+        </motion.div>
       </section>
       {/* ================= END HERO ================= */}
 

@@ -9,11 +9,8 @@ const api = axios.create({
 });
 
 
-
-
-
 // ⭐ Send access token in headers automatically
-api.interceptors.request.use((config) => {
+https: api.interceptors.request.use((config) => {
   const token = store.getState().auth.accessToken;
 
   if (token) {

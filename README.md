@@ -1,554 +1,288 @@
-Deployed Link : https://cargo-mesh.vercel.app/
-DemoVideo Link: https://youtu.be/OZ0eQnWp-JU
+# 🚛 CargoMesh – Intelligent Logistics Optimization Platform
 
-🚛 CargoMesh – Intelligent Truck Loading, Fleet Optimization & Real-Time Logistics Platform
+🔗 **Live Demo:** [https://cargo-mesh.vercel.app/](https://cargo-mesh.vercel.app/)
+🎥 **Demo Video:** [https://youtu.be/OZ0eQnWp-JU](https://youtu.be/OZ0eQnWp-JU)
 
-CargoMesh is an end-to-end smart logistics orchestration system designed to eliminate inefficient shipping practices, reduce empty runs, and maximize truck utilization through a powerful AI-inspired optimization engine and real-time route simulation.
+---
 
-Warehouses create shipments → CargoMesh automatically finds the best trucks → Dealers manage fleet → System simulates live tracking → Admin monitors complete logistics performance.
+## 📌 Overview
 
-This platform provides:
+CargoMesh is an end-to-end smart logistics orchestration platform designed to optimize truck loading, reduce empty runs, and improve fleet utilization using intelligent scoring algorithms and real-time simulation.
 
--Smart shipment–truck matching
+It enables:
 
--Real-time route simulation
+* Warehouses to create shipments
+* Dealers to manage fleet
+* System to auto-match trucks
+* Real-time shipment tracking
+* Admin-level analytics & insights
 
--ETA prediction
+CargoMesh brings automation, intelligence, and transparency to logistics workflows — similar to systems used by Amazon, Delhivery, and DHL.
 
--Automated status workflow
+---
 
--Data-driven analytics
+## ❗ Problem Statement
 
--CO₂ impact calculation
+Modern logistics faces several inefficiencies:
 
--Scalable multi-role architecture
+* Underutilized trucks
+* Poor truck selection
+* High transportation cost
+* Empty return trips
+* Manual coordination
+* Lack of real-time visibility
+* No CO₂ tracking
 
-CargoMesh brings intelligence, automation, and transparency to logistics operations — similar to how Delhivery, Rivigo, Amazon Transport & DHL work internally.
+CargoMesh solves these using automation and optimization algorithms.
 
+---
 
-<img width="1892" height="907" alt="image" src="https://github.com/user-attachments/assets/acf129c5-5b61-41fb-ae53-f0d4a29ecd7d" />
+## ⭐ Core Features
 
+### 🔐 Authentication & Roles
 
+* JWT-based authentication
+* Secure access & refresh tokens
+* Roles: Warehouse | Dealer | Admin
 
-🌐 Table of Contents
+### 🏭 Warehouse
 
-1.Overview
+* Create shipments (box-level input)
+* Auto volume & weight calculation
+* Auto geolocation (city → coordinates)
+* Run optimization engine
+* View ranked trucks
+* Book trucks
+* Track shipments (live simulation)
+* View cost & CO₂ savings
 
-2.Problem We Solve
+### 🚚 Dealer
 
-3.Core Features
+* Add trucks (dimensions, routes, cost/km)
+* Route geocoding
+* Manage bookings (approve/reject)
+* Assign trucks
+* Track fleet movement
+* View analytics
 
-4.User Workflows (Warehouse, Dealer, Admin)
+### 📊 Admin
 
-5.Optimization Engine – Deep Technical Explanation
+* Total shipments
+* Delivered shipments
+* Fleet utilization
+* Avg delivery time
+* CO₂ reduction
+* System insights
 
-6.ETA Engine & Real-Time Route Simulation
+---
 
-7.Tracking & Status Automation
+## 🧠 Optimization Engine
 
-8.Innovations (10+ Advanced Features)
+CargoMesh uses a multi-parameter weighted scoring model:
 
-9.System Architecture
+### Parameters
 
-10.Database Schema Overview
+1. **Utilization Score (40%)**
 
-11.Scalability & Production Readiness
+   * Based on volume & weight fit
 
-12.Tech Stack
+2. **Distance Score (25%)**
 
-13.Installation
+   * Haversine formula for real-world distance
 
-14.API Overview
+3. **Route Match Score (15%)**
 
-15.Future Enhancements
+   * Exact / nearby / unrelated routes
 
-16.Conclusion
+4. **Cost Score (15%)**
 
+   * Min-max normalization
 
-📌 #1. Overview
+5. **CO₂ Score (5%)**
 
-CargoMesh is a web-based smart truck loading optimization system that helps warehouses upload shipment details and automatically find the best-fit trucks based on multiple intelligent criteria. Truck dealers can register their fleet, receive booking requests, and manage trips through real-time tracking.
+   * Smaller trucks preferred
 
-The platform intelligently improves logistic efficiency through:
+### Final Score
 
--Capacity planning
-
--Route matching
-
--Predictive distance scoring
-
--Automated ETA calculation
-
--Live movement simulation
-
--CO₂ impact estimation
-
--Analytics dashboards
-
-This system mirrors real-world logistics workflows used by transportation companies but is optimized for hackathon speed and clarity.
-
-──────────────────────────────────────────
-
-
-#❗2. Problem We Solve
-
--Logistics today suffers from:
-
--Underfilled trucks
-
--Wrong truck type selection
-
--High transportation cost
-
--Empty returns
-
--Manual coordination between warehouses & truck dealers
-
--No real-time visibility
-
--No CO₂ emission tracking
-
-Most existing systems rely on manual matching, which is slow, error-prone, and costly.
-CargoMesh automates all of this with algorithms.
-
-──────────────────────────────────────────
-
-
-#⭐ 3. Core Features
-
-
-🔐 Authentication & Role Management
-
--JWT authentication
-
--Access Token + Secure HTTP-Only Refresh Token
-
--User roles: Warehouse, Dealer, Admin
-
-
-
-🏭 Warehouse Features
-
--Create shipments with box-level details
-
--Auto volume + weight calculation
-
--Auto-geolocation conversion (city → coordinates)
-
--Run optimization engine
-
--View ranked list of trucks
-
--Book truck
-
--Track shipment with live simulation
-
--View savings (cost + CO₂)
-
-
-
-🚚 Dealer Features
-
--Add trucks (dimensions, routes, cost/km)
-
--Automatic geocoding of routes
-
--Live truck location updates (via simulation)
-
--Approve/reject bookings
-
--Assign truck
-
--See fleet analytics
-
-
-
-📌 Admin Features
-
--Total shipments
-
--Delivered shipments
-
--Fleet utilization
-
--Average delivery duration
-
--CO₂ reduction analytics
-
--System health
-
-
-
-🧠 Smart Optimization Engine
-
--Matches trucks using multi-parameter scoring:
-
--Utilization (volume + weight fit)
-
--Distance match using Haversine
-
--Route matching
-
--Cost efficiency
-
--CO₂ impact
-
--Returns Top 10 Best Trucks sorted by score.
-
-
-<img width="1897" height="914" alt="image" src="https://github.com/user-attachments/assets/7cb474a4-ff84-49a8-9d20-6f69b62b6d06" />
-
-
-
-
-
-🛰️ Live Tracking Simulation
-
--Even without GPS, system simulates:
-
--Live truck movement
-
--Position updates
-
--ETA updates
-
--Checkpoint transitions
-
--Progress percentage
-
--Looks like Amazon / Delhivery-style real-time tracking
-
-
-<img width="1919" height="910" alt="image" src="https://github.com/user-attachments/assets/0fd12f60-e5c6-4b56-8217-bf6ecb7ffc1d" />
-
-
-
-──────────────────────────────────────────
-
-
-
-#🔄 4. Workflow Breakdown
-
-
-🏭 Warehouse Workflow
-
-
-1. Shipment Creation
-
-User enters:
-
--Destination
-
--Boxes (L × W × H × weight)
-
--Deadline
-
--Origin city
-
--System auto-calculates:
-
--Total volume
-
--Total weight
-
--Coordinates (via Geocoding API)
-
-
-
-2. Run Optimization
-
-Backend does:
-
--Compare shipment with EVERY truck
-
--Reject trucks that don’t fit
-
--Score remaining on 5 parameters
-
--Sort trucks by final weighted score
-
--Return recommendations
-
--Warehouse sees the Top 10 Trucks.
-
-
-
-3. Book a Truck
-
-Creates booking → Dealer receives request.
-
-
-4. Track Shipment
-
-Once assigned:
-
--Simulation worker starts
-
--ETA is updated
-
--Location updates live
-
--Status changes from in-transit → delivered
-
--Final analytics generated
-
-
-🚚 Dealer Workflow
-
-
-Add Truck
-
-Dealer enters:
-
--Dimensions
-
--Max weight
-
--Cost/km
-
--Service cities
-
--Base city
-
--System converts cities → coordinates.
-
--Booking Management
-
-
-Dealer can:
-
--Approve/reject
-
--Assign truck
-
--View live movement
-
--See utilization & CO₂ savings
-
-
-──────────────────────────────────────────
-
-#🧠5. Optimization Engine – Professional Explanation
-
-CargoMesh uses a multi-parameter weighted scoring model inspired by logistics optimization algorithms.
-
-1️⃣ Utilization Score
-
-Calculates how efficiently shipment fills truck:
-
-volumeUtil = shipmentVolume / truckVolume
-weightUtil = shipmentWeight / maxWeight
-avg = (volumeUtil + weightUtil) / 2
-
-
-2️⃣ Distance Score (Haversine Formula)
-
-Real geographic distance:
-
-distance = haversine(truckLocation, warehouseLocation)
-normalizedScore = ((maxDistance - distance) / maxDistance) * 100
-
-
-3️⃣ Route Score
-
-Exact match → 100
-Nearby region → 70
-Adjacent city → 40
-No relevance → 0
-
-
-4️⃣ Cost Score
-
-Min–max normalization:
-
-(highestCost - truckCost) / (highestCost - lowestCost)
-
-
-5️⃣ CO₂ Score
-
-Smaller trucks → better score
-Large trucks → lower score
-
-🎯 Final Score (Weighted)
+```
 finalScore =
   utilization * 0.40 +
   distance * 0.25 +
   route * 0.15 +
   cost * 0.15 +
   co2 * 0.05
+```
 
+Returns Top 10 best-fit trucks.
 
-This gives a fair, professional, real-world optimized ranking.
+---
 
+## 🚀 ETA Engine & Simulation
 
+* Generates route checkpoints
+* Calculates distance between points
+* Predicts ETA (based on avg speed)
+* Simulates real-time truck movement
 
+### Simulation Worker
 
+* Runs periodically
+* Updates:
 
-#🚀 6. ETA Engine & Route Simulation
+  * Location
+  * ETA
+  * Progress
+  * Booking status
 
-CargoMesh generates:
+---
 
--Checkpoints (origin → route cities → destination)
+## 🔄 Workflow
 
--Distances between each checkpoint
+### 🏭 Warehouse Flow
 
--Real ETA (based on avg speed of 40km/h)
+1. Create shipment
+2. Run optimization
+3. Select truck
+4. Book truck
+5. Track shipment
 
--Simulated ETA (compressed for demo, e.g., 1 hr = 1 min)
+### 🚚 Dealer Flow
 
-Simulation worker:
+1. Add truck
+2. Receive booking
+3. Approve/reject
+4. Assign truck
+5. Track delivery
 
--Wakes up every X seconds
+---
 
--hecks ETA of next checkpoint
+## 🛰️ Tracking & Status Automation
 
--Moves truck to that checkpoint
+Automatic status transitions:
 
--Updates:
+```
+requested → approved → assigned → in_transit → delivered
+```
 
-   -location
+---
 
-   -progress %
+## 🚀 Key Innovations
 
-   -booking status
+* Multi-parameter optimization engine
+* Haversine distance calculation
+* Automatic geocoding
+* Real-time simulation (no GPS needed)
+* ETA prediction system
+* Dynamic progress tracking
+* CO₂ emission analytics
+* Smart route matching
+* Automated workflow transitions
+* Cost normalization
 
-   -final delivery
+---
 
-This gives extremely real tracking without actual GPS.
+## 🧱 System Architecture
 
+### Frontend
 
-──────────────────────────────────────────
+* React.js
+* Tailwind CSS
+* Mapbox / Leaflet
 
+### Backend
 
-🛰️ 7. Automated Status Transitions
+* Node.js
+* Express.js
+* MongoDB
 
-System automatically transitions:
+### Core Services
 
-requested 
-→ approved 
-→ assigned 
-→ in_transit 
-→ delivered
+* Auth Service
+* Shipment Service
+* Truck Service
+* Optimization Engine
+* ETA Simulation Worker
 
+---
 
-No manual status updates needed.
+## 📊 Scalability & Production Readiness
 
-──────────────────────────────────────────
+* Stateless backend (horizontal scaling ready)
+* Worker-based architecture
+* Microservices-ready design
+* API caching support
+* Replace simulation with real GPS (IoT / driver apps)
+* Multi-tenant dealer system
 
+---
 
-#🚀 8. What Makes CargoMesh Truly Innovative (10+ Innovations)
+## 🛠 Tech Stack
 
+* **Frontend:** React.js, Tailwind CSS
+* **Backend:** Node.js, Express.js
+* **Database:** MongoDB
+* **Maps & Geo:** Mapbox / Leaflet
+* **Auth:** JWT
 
-⭐ 1. Multi-parameter AI-like optimization scoring
-⭐ 2. Real Haversine distance computation
-⭐ 3. Automated geocoding of cities
-⭐ 4. ETA prediction engine
-⭐ 5. Full route simulation (without GPS)
-⭐ 6. Automated truck movement worker
-⭐ 7. Dynamic progress percentage
-⭐ 8. CO₂ emission scoring & savings calculation
-⭐ 9. Smart route matching (closest-city logic)
-⭐ 10. Advanced analytics dashboard
-⭐ 11. Auto-update booking status based on simulation
-⭐ 12. Min–max cost normalization (industry standard)
+---
 
+## ⚙️ Installation
 
-──────────────────────────────────────────
+```bash
+# Clone repo
+git clone <repo-url>
 
+# Backend
+cd backend
+npm install
+npm run dev
 
-🧱 9. System Architecture (Advanced)
+# Frontend
+cd frontend
+npm install
+npm run dev
+```
 
-                     ┌───────────────────────────────────────────┐
-                     │                 Frontend                  │
-                     │ React.js + Tailwind + Mapbox/Leaflet      │
-                     └───────────────────────────────────────────┘
-                                      │
-                                      ▼
-                  ┌───────────────────────────────────────────┐
-                  │                  Backend                  │
-                  │     Node.js + Express + MongoDB          │
-                  └───────────────────────────────────────────┘
-           ┌───────────────┬───────────────────┬────────────────────┐
-           ▼               ▼                   ▼
- ┌─────────────────┐ ┌────────────────┐ ┌─────────────────────────┐
- │ Auth Service    │ │ Shipment Svc   │ │ Truck Service           │
- │ JWT + Refresh   │ │ Create/Optimize│ │ Add/Track/Update       │
- └─────────────────┘ └────────────────┘ └─────────────────────────┘
-           │               │                   │
-           └───────────────┬───────────────┬──┘
-                           ▼               ▼
-             ┌─────────────────────────────┐
-             │     Optimization Engine     │
-             │ Multi-score weighted model   │
-             └─────────────────────────────┘
-                           │
-                           ▼
-             ┌─────────────────────────────┐
-             │   ETA & Simulation Worker    │
-             │ Updates location+status+ETA   │
-             └─────────────────────────────┘
-                           │
-                           ▼
-                ┌───────────────────────┐
-                │        MongoDB        │
-                │ Users, Trucks,        │
-                │ Shipments, Bookings   │
-                └───────────────────────┘
+---
 
+## 🔌 API Overview
 
+* Auth APIs
+* Shipment APIs
+* Truck APIs
+* Booking APIs
+* Optimization APIs
+* Tracking APIs
 
-📊 10. Scalability & Real-World Readiness
+---
 
-CargoMesh is designed like real logistics systems:
+## 🔮 Future Enhancements
 
-Horizontal Scaling
+* Real GPS integration
+* AI/ML-based predictive demand
+* Route optimization using traffic data
+* Mobile driver app
+* Kafka-based event streaming
+* Redis caching layer
 
-    -Worker can run in multiple instances
+---
 
-    -Stateless backend → easily scalable
+## 🏁 Conclusion
 
-Microservices Ready
+CargoMesh is a full-scale logistics intelligence system — not just CRUD.
 
-Auth, Optimization, Tracking can split into microservices.
+It combines:
 
-Cache Layer Ready
+* Optimization algorithms
+* Real-time simulation
+* Geospatial intelligence
+* Automated workflows
+* Scalable backend design
 
-We already use API response caching for geocoding.
+Built with real-world system design thinking for modern logistics platforms.
 
-Replace Simulation with Real GPS
+---
 
-In production → integrate with:
+## 💡 Author
 
-   -IoT devices
-
-   -Driver app GPS
-
-   -Fleet telematics
-
-Multitenancy Support
-
-Each dealer manages their own fleet; scalable to 1000+ dealers.
-
-
-──────────────────────────────────────────
-
-🏁 11. Conclusion
-
-CargoMesh is not a simple CRUD project —
-It is a full logistics intelligence platform with:
-
--Advanced optimization
-
--Geospatial calculations
-
--Real-time simulation
-
--Predictive analytics
-
--Automated workflows
-
--Clean architecture
-
--Industry-level engineering thinking
-
-
+Built by Ankit Keshri 🚀
